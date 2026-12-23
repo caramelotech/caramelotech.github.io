@@ -1,5 +1,4 @@
-import carameloMascot from "@/assets/caramelo-mascot-outline.png";
-import { Github } from "lucide-react";
+import carameloMascot from "@/assets/caramelo-mascot-outline.svg";
 import { Button } from "@/components/ui/button";
 
 const HeroSection = () => {
@@ -21,10 +20,7 @@ const HeroSection = () => {
               <a href="#projects">Escolher um projeto</a>
             </Button>
             <Button asChild variant="outline" size="lg" className="text-base">
-              <a href="https://github.com/caramelotech" target="_blank" rel="noopener noreferrer">
-                <Github />
-                Ver no GitHub
-              </a>
+              <a href="#labs">Ver os labs</a>
             </Button>
           </div>
         </div>

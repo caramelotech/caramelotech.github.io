@@ -41,7 +41,7 @@
   {
     "id": "clojure-labs",
     "name": "Clojure Labs",
-    "description": "Laboratório de Clojure com exercícios práticos, exemplos e anotações para aprendizado hands-on de programação funcional.",
+    "description": "Programação funcional na prática, com exercícios, exemplos e anotações.",
     "tags": ["Clojure", "Programação Funcional", "Backend"],
     "github": "https://github.com/caramelotech/clojure-labs",
     "demo": "https://caramelotech.com.br/labs/clojure",
@@ -51,7 +51,7 @@
   {
     "id": "web-dev-labs",
     "name": "Web Dev Labs",
-    "description": "Laboratório de desenvolvimento web com exercícios práticos de HTML, CSS, JavaScript e frameworks modernos.",
+    "description": "HTML, CSS, JavaScript e frameworks modernos, com exercícios práticos.",
     "tags": ["HTML", "CSS", "JavaScript"],
     "github": "https://github.com/caramelotech/web-dev-labs",
     "demo": "https://caramelotech.com.br/labs/web-dev",
@@ -61,7 +61,7 @@
   {
     "id": "ruby-labs",
     "name": "Ruby Labs",
-    "description": "Laboratório de Ruby com exercícios, exemplos práticos e anotações organizadas para aprendizado hands-on.",
+    "description": "Exercícios, exemplos e anotações para praticar Ruby.",
     "tags": ["Ruby", "Programação Orientada a Objetos", "Backend"],
     "github": "https://github.com/caramelotech/ruby-labs",
     "demo": "https://caramelotech.com.br/labs/ruby",
@@ -71,7 +71,7 @@
   {
     "id": "ai-labs",
     "name": "AI Labs",
-    "description": "Laboratório de Inteligência Artificial com materiais introdutórios, projetos práticos e anotações para iniciantes.",
+    "description": "Materiais introdutórios, projetos práticos e anotações para quem está começando em IA.",
     "tags": ["Python", "Machine Learning", "AI"],
     "github": "https://github.com/caramelotech/ai-labs",
     "demo": "https://caramelotech.com.br/labs/ai",
@@ -81,7 +81,7 @@
   {
     "id": "qa-labs",
     "name": "QA Labs",
-    "description": "Laboratório de Quality Assurance com exercícios práticos de testes, automação e boas práticas de qualidade de software.",
+    "description": "Exercícios de testes, automação e boas práticas de qualidade de software.",
     "tags": ["QA", "Testing", "Automação"],
     "github": "https://github.com/caramelotech/qa-labs",
     "demo": "https://caramelotech.com.br/labs/qa",
@@ -91,7 +91,7 @@
   {
     "id": "java-labs",
     "name": "Java Labs",
-    "description": "Laboratório de Java com exercícios, exemplos práticos e anotações organizadas para aprendizado hands-on.",
+    "description": "Exercícios, exemplos e anotações para praticar Java.",
     "tags": ["Java", "Programação Orientada a Objetos", "Backend"],
     "github": "https://github.com/caramelotech/java-labs",
     "demo": "https://caramelotech.com.br/labs/java",
@@ -101,7 +101,7 @@
   {
     "id": "data-labs",
     "name": "Data Labs",
-    "description": "Laboratório de Ciência de Dados com exercícios, exemplos práticos e anotações organizadas para aprendizado hands-on.",
+    "description": "Ciência de dados na prática, com exercícios, exemplos e anotações.",
     "tags": ["Data Science", "Python", "Machine Learning"],
     "github": "https://github.com/caramelotech/data-labs",
     "demo": "https://caramelotech.com.br/labs/data",

@@ -1,4 +1,4 @@
-import { CalendarCheck, Dumbbell, ExternalLink, Gamepad2, Github, Globe } from "lucide-react";
+import { CalendarCheck, Dumbbell, ExternalLink, Flag, Gamepad2, Github, Globe, Languages } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import CollarTag from "@/components/CollarTag";
@@ -11,6 +11,8 @@ const statusLabels: Record<string, string> = {
 };
 
 const icons: Record<string, LucideIcon> = {
+  flaguinho: Flag,
+  bitlang: Languages,
   "snake-battle": Gamepad2,
   migles: CalendarCheck,
   chapadinhos: Dumbbell,
@@ -81,13 +83,13 @@ export const ProjectCard = ({ project }: { project: Project }) => {
 };
 
 export const LabRow = ({ project }: { project: Project }) => (
-  <li id={`project-${project.id}`} className="grid lg:grid-cols-[11rem_1fr_auto] gap-x-8 gap-y-3 py-6 border-t border-border">
-    <div className="flex flex-wrap lg:flex-col items-center lg:items-start gap-2">
+  <li id={`project-${project.id}`} className="grid lg:grid-cols-[1fr_auto] lg:grid-rows-[auto_1fr] gap-x-8 gap-y-3 py-6 border-t border-border">
+    <div className="flex flex-wrap items-center gap-2">
       <h4>{project.name}</h4>
       <StatusBadge status={project.status} />
     </div>
 
-    <div>
+    <div className="lg:row-start-2 lg:col-span-2">
       <p className="text-muted-foreground max-w-[65ch] mb-3">{project.description}</p>
       <div className="flex flex-wrap gap-2">
         {project.tags.map((tag) => (

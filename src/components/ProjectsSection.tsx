@@ -26,10 +26,9 @@ const ProjectsSection = () => {
       <section id="labs" aria-labelledby="labs-title">
         <h3 id="labs-title" className="text-2xl mb-2">Caramelo Labs</h3>
         <p className="text-muted-foreground mb-8 max-w-[60ch]">
-          Para aprender com a pata na massa: exercícios, exemplos práticos e anotações organizadas
-          por tecnologia.
+          Notas, exercícios e exemplos em português, organizados por tecnologia.
         </p>
-        <ul>
+        <ul className="grid lg:grid-cols-2 gap-x-12">
           {labProjects.map((project) => (
             <LabRow key={project.id} project={project} />
           ))}

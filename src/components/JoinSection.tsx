@@ -17,10 +17,13 @@ const JoinSection = () => {
       </div>
 
       <div id="values">
-        <h3 className="mb-4 font-normal text-base text-muted-foreground">Acreditamos em</h3>
-        <ul className="space-y-3 font-semibold text-xl">
-          {values.map((value) => (
-            <li key={value}>{value}</li>
+        <h3 className="mb-6">Acreditamos em</h3>
+        <ul className="space-y-5">
+          {values.map(({ Icon, text }) => (
+            <li key={text} className="flex items-start gap-3">
+              <Icon aria-hidden="true" className="h-5 w-5 mt-0.5 shrink-0 text-secondary" />
+              {text}
+            </li>
           ))}
         </ul>
       </div>

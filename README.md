@@ -38,7 +38,6 @@ npm run dev       # servidor em http://localhost:8080
 src/
   components/       # Componentes da UI (seções do site e shadcn/ui)
   data/             # Dados estáticos (projetos, membros, etc.)
-  hooks/            # Custom hooks
   lib/              # Utilitários
   pages/            # Páginas (Index, NotFound)
   types/            # Schemas e tipos TypeScript

@@ -1,14 +1,38 @@
-import { Star, Bug, GitPullRequest, MessageSquare } from "lucide-react";
+import { Bug, GitPullRequest, Lightbulb, Star } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 
 export interface ContributeWay {
   Icon: LucideIcon;
-  text: string;
+  title: string;
+  description: string;
+  href: string;
 }
 
+/** O primeiro item aparece em destaque. */
 export const ways: ContributeWay[] = [
-  { Icon: Star, text: "Dê uma ⭐ nos repos que curtir" },
-  { Icon: Bug, text: "Abra issues com bugs ou sugestões" },
-  { Icon: GitPullRequest, text: "Envie pull requests" },
-  { Icon: MessageSquare, text: "Compartilhe ideias" },
+  {
+    Icon: GitPullRequest,
+    title: "Envie um pull request",
+    description:
+      "Escolha um repositório, faça um fork e mande sua mudança. Corrigir uma vírgula também conta.",
+    href: "https://github.com/orgs/caramelotech/repositories",
+  },
+  {
+    Icon: Bug,
+    title: "Fareje um bug",
+    description: "Achou algo estranho? Conte o que aconteceu numa issue do projeto.",
+    href: "https://github.com/orgs/caramelotech/repositories",
+  },
+  {
+    Icon: Lightbulb,
+    title: "Compartilhe uma ideia",
+    description: "Puxe a conversa nas Discussions do GitHub.",
+    href: "https://github.com/orgs/caramelotech/discussions",
+  },
+  {
+    Icon: Star,
+    title: "Dê uma estrela",
+    description: "É o nosso biscoito. Deixe uma nos repos que curtir.",
+    href: "https://github.com/caramelotech",
+  },
 ];

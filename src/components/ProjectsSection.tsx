@@ -1,85 +1,39 @@
-import {
-  Carousel,
-  CarouselContent,
-  CarouselItem,
-  CarouselPrevious,
-  CarouselNext,
-} from "@/components/ui/carousel";
-import ProjectCard from "@/components/ProjectCard";
+import { LabRow, ProjectCard } from "@/components/ProjectCard";
 import { z } from "zod";
 import projectsData from "@/data/projects.json";
 import { ProjectSchema } from "@/types/project";
-import type { Project } from "@/types/project";
 
 const projects = z.array(ProjectSchema).parse(projectsData);
 
 const technicalProjects = projects.filter((p) => p.category === "project");
 const labProjects = projects.filter((p) => p.category === "lab");
 
-const getCarouselItems = (items: Project[]): Project[] => {
-  if (items.length <= 3) return [...items, ...items, ...items];
-  if (items.length <= 6) return [...items, ...items];
-  return items;
-};
-
-const ProjectCarousel = ({ items }: { items: Project[] }) => {
-  const carouselItems = getCarouselItems(items);
-  return (
-    <div className="px-12">
-      <Carousel opts={{ align: "start", loop: true }}>
-        <CarouselContent>
-          {carouselItems.map((project, index) => (
-            <CarouselItem
-              key={`${project.id}-${index}`}
-              className="md:basis-1/2 lg:basis-1/3"
-            >
-              <ProjectCard project={project} />
-            </CarouselItem>
-          ))}
-        </CarouselContent>
-        <CarouselPrevious />
-        <CarouselNext />
-      </Carousel>
-    </div>
-  );
-};
-
-const ProjectGrid = ({ items }: { items: Project[] }) => (
-  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-    {items.map((project) => (
-      <ProjectCard key={project.id} project={project} />
-    ))}
-  </div>
-);
-
-const ProjectList = ({ items }: { items: Project[] }) => {
-  if (items.length > 3) return <ProjectCarousel items={items} />;
-  return <ProjectGrid items={items} />;
-};
-
 const ProjectsSection = () => {
   return (
-    <div className="max-w-6xl mx-auto">
-      {/* Technical projects */}
-      <div className="mb-16">
-        <h3 className="text-2xl md:text-3xl font-bold font-heading text-center mb-3">
-          Projetos técnicos
-        </h3>
-        <p className="text-muted-foreground text-center mb-8 max-w-xl mx-auto">
-          Aplicações e ferramentas desenvolvidas pela comunidade.
+    <div id="projetos" className="scroll-mt-8 mt-16 md:mt-24 space-y-16 md:space-y-24">
+      <div>
+        <h3 className="text-2xl mb-2">Projetos técnicos</h3>
+        <p className="text-muted-foreground mb-8 max-w-[60ch]">
+          Aplicações e ferramentas que a comunidade tira do papel.
         </p>
-        <ProjectList items={technicalProjects} />
+        <ul className="grid md:grid-cols-2 gap-6">
+          {technicalProjects.map((project) => (
+            <ProjectCard key={project.id} project={project} />
+          ))}
+        </ul>
       </div>
 
-      {/* Caramelo Labs */}
       <div>
-        <h3 className="text-2xl md:text-3xl font-bold font-heading text-center mb-3">
-          🧪 Caramelo Labs
-        </h3>
-        <p className="text-muted-foreground text-center mb-8 max-w-xl mx-auto">
-          Laboratórios de tecnologias com exercícios, exemplos práticos e anotações organizadas para aprendizado hands-on.
+        <h3 className="text-2xl mb-2">Caramelo Labs</h3>
+        <p className="text-muted-foreground mb-8 max-w-[60ch]">
+          Para aprender com a pata na massa: exercícios, exemplos práticos e anotações organizadas
+          por tecnologia.
         </p>
-        <ProjectList items={labProjects} />
+        <ul>
+          {labProjects.map((project) => (
+            <LabRow key={project.id} project={project} />
+          ))}
+        </ul>
       </div>
     </div>
   );

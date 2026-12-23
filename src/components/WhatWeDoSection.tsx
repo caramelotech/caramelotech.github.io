@@ -1,57 +1,40 @@
-import { activities, people, techs } from "@/data/whatWeDo";
 import Tag from "@/components/Tag";
+import { activities, people, techs } from "@/data/whatWeDo";
+
+const TagGroup = ({ title, items }: { title: string; items: string[] }) => (
+  <div>
+    <h3 className="mb-3">{title}</h3>
+    <div className="flex flex-wrap gap-2">
+      {items.map((item) => (
+        <Tag key={item}>{item}</Tag>
+      ))}
+    </div>
+  </div>
+);
 
 const WhatWeDoSection = () => {
   return (
-    <div className="max-w-4xl mx-auto">
-      <h3 className="text-2xl md:text-3xl font-bold font-heading text-center mb-4">
-        👩‍💻 O que <span className="text-gradient">fazemos</span>
-      </h3>
-      <p className="text-muted-foreground text-center mb-16 text-lg">
-        A maioria dos nossos projetos são{" "}
-        <span className="text-primary font-semibold">open source</span> -
-        sinta-se à vontade para explorar, aprender e contribuir!
+    <div>
+      <p className="text-muted-foreground text-lg mb-12 max-w-[60ch]">
+        A maioria dos nossos projetos é open source. Pode abrir, fuçar no código e contribuir.
       </p>
 
-      <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-16">
-        {activities.map((item) => (
-          <div
-            key={item.text}
-            className="flex items-center gap-4 p-5 rounded-xl border border-border bg-card hover:border-primary/40 hover:bg-muted/50 transition-all duration-300 group"
-          >
-            <span className="text-3xl group-hover:scale-110 transition-transform">
-              {item.emoji}
-            </span>
-            <span className="text-foreground font-medium">{item.text}</span>
-          </div>
-        ))}
-      </div>
-
-      <div className="grid md:grid-cols-2 gap-12">
+      <div className="grid md:grid-cols-[3fr_2fr] gap-12 md:gap-16">
         <div>
-          <h3 className="text-xl font-bold font-heading mb-6 text-foreground">
-            🧩 Uma mistura diversa de entusiastas
-          </h3>
-          <div className="flex flex-wrap gap-3">
-            {people.map((p) => (
-              <Tag key={p.label}>
-                <span>{p.emoji}</span> {p.label}
-              </Tag>
+          <h3 className="mb-6">O que fazemos</h3>
+          <ul className="grid sm:grid-cols-2 gap-x-8 gap-y-5">
+            {activities.map(({ Icon, text }) => (
+              <li key={text} className="flex items-start gap-3">
+                <Icon aria-hidden="true" className="h-5 w-5 mt-0.5 shrink-0 text-caramelo" />
+                {text}
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
 
-        <div>
-          <h3 className="text-xl font-bold font-heading mb-6 text-foreground">
-            ⚙️ Trabalhando com diversas tecnologias
-          </h3>
-          <div className="flex flex-wrap gap-3">
-            {techs.map((t) => (
-              <Tag key={t.label}>
-                <span>{t.emoji}</span> {t.label}
-              </Tag>
-            ))}
-          </div>
+        <div className="space-y-8">
+          <TagGroup title="Uma boa mistura, como todo vira-lata" items={people} />
+          <TagGroup title="Linguagens que a gente fala" items={techs} />
         </div>
       </div>
     </div>

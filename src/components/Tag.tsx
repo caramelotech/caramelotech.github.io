@@ -3,7 +3,7 @@ interface TagProps {
 }
 
 const Tag = ({ children }: TagProps) => (
-  <span className="inline-flex items-center gap-2 px-5 py-3 rounded-full border border-border bg-card text-foreground font-medium hover:border-primary/40 transition-colors">
+  <span className="inline-flex items-center px-2 py-1 rounded-sm bg-muted text-xs font-medium text-foreground">
     {children}
   </span>
 );

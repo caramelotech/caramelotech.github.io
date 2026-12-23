@@ -1,29 +1,20 @@
-import { Users, Heart, Globe } from "lucide-react";
-import type { LucideIcon } from "lucide-react";
-
 export interface Highlight {
-  Icon: LucideIcon;
   title: string;
   description: string;
 }
 
+/** O primeiro item aparece em destaque. */
 export const highlights: Highlight[] = [
   {
-    Icon: Users,
-    title: "Comunidade de mentes curiosas",
-    description:
-      "Mais do que um grupo de tech - somos pessoas que adoram criar, aprender e se ajudar.",
-  },
-  {
-    Icon: Globe,
-    title: "De Fortaleza pro mundo",
-    description:
-      "Baseados no Ceará, mas abertos a qualquer pessoa no mundo que queira colaborar.",
-  },
-  {
-    Icon: Heart,
     title: "Todo mundo é bem-vindo",
-    description:
-      "Iniciante ou experiente, se você curte construir coisas legais - seu lugar é aqui!",
+    description: "Está começando? Pergunte sem medo. Já tem estrada? Ajude quem chegou agora.",
+  },
+  {
+    title: "Mentes curiosas",
+    description: "A gente adora criar, aprender e se ajudar.",
+  },
+  {
+    title: "De Fortaleza pro mundo",
+    description: "A casinha fica no Ceará, e o portão está aberto para quem quiser colaborar.",
   },
 ];

@@ -23,33 +23,22 @@
     --secondary-foreground: 40 30% 92%;
 
     --muted: 30 10% 16%;
-    --muted-foreground: 30 15% 55%;
+    --muted-foreground: 30 15% 62%;
 
-    --accent: 15 80% 55%;
-    --accent-foreground: 40 30% 95%;
+    --accent: 30 10% 20%;
+    --accent-foreground: 40 30% 92%;
 
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 210 40% 98%;
 
-    --border: 30 12% 20%;
-    --input: 30 12% 20%;
+    --border: 30 8% 20%;
+    --input: 30 12% 42%;
     --ring: 40 90% 55%;
 
     --radius: 0.75rem;
 
-    /* Custom tokens */
+    /* Caramelo legível como texto: --primary é só para preenchimento */
     --caramelo: 40 90% 55%;
-    --caramelo-light: 42 95% 70%;
-    --caramelo-dark: 35 80% 40%;
-    --warm-brown: 25 40% 20%;
-    --glow-yellow: 45 100% 60%;
-
-    --gradient-hero: linear-gradient(135deg, hsl(40 90% 55% / 0.15), hsl(15 80% 55% / 0.08));
-    --gradient-card: linear-gradient(145deg, hsl(30 12% 14%), hsl(30 12% 10%));
-    --gradient-accent: linear-gradient(135deg, hsl(40 90% 55%), hsl(15 80% 55%));
-
-    --shadow-glow: 0 0 40px hsl(40 90% 55% / 0.15);
-    --shadow-card: 0 8px 32px hsl(0 0% 0% / 0.3);
 
     --font-heading: 'Space Grotesk', sans-serif;
     --font-body: 'Inter', sans-serif;
@@ -74,37 +63,26 @@
     --popover: 40 25% 92%;
     --popover-foreground: 30 15% 12%;
 
-    --primary: 40 90% 45%;
-    --primary-foreground: 0 0% 100%;
+    --primary: 40 90% 55%;
+    --primary-foreground: 30 15% 8%;
 
     --secondary: 25 50% 50%;
     --secondary-foreground: 0 0% 100%;
 
     --muted: 40 20% 88%;
-    --muted-foreground: 30 10% 40%;
+    --muted-foreground: 30 12% 34%;
 
-    --accent: 15 70% 50%;
-    --accent-foreground: 0 0% 100%;
+    --accent: 40 20% 86%;
+    --accent-foreground: 30 15% 12%;
 
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 40 15% 82%;
-    --input: 40 15% 82%;
-    --ring: 40 90% 45%;
+    --border: 36 14% 82%;
+    --input: 30 12% 50%;
+    --ring: 30 85% 28%;
 
-    --caramelo: 40 90% 45%;
-    --caramelo-light: 42 95% 60%;
-    --caramelo-dark: 35 80% 35%;
-    --warm-brown: 25 30% 75%;
-    --glow-yellow: 45 100% 50%;
-
-    --gradient-hero: linear-gradient(135deg, hsl(40 90% 45% / 0.1), hsl(15 70% 50% / 0.06));
-    --gradient-card: linear-gradient(145deg, hsl(40 25% 94%), hsl(40 25% 90%));
-    --gradient-accent: linear-gradient(135deg, hsl(40 90% 45%), hsl(15 70% 50%));
-
-    --shadow-glow: 0 0 40px hsl(40 90% 45% / 0.1);
-    --shadow-card: 0 8px 32px hsl(0 0% 0% / 0.08);
+    --caramelo: 30 85% 28%;
 
     --sidebar-background: 40 25% 94%;
     --sidebar-foreground: 30 15% 12%;
@@ -123,7 +101,23 @@
   }
 
   html {
-    scroll-behavior: smooth;
+    color-scheme: dark;
+    scroll-padding-top: 4rem; /* a navbar fixa não cobre o alvo da âncora nem o foco */
+  }
+
+  html.light {
+    color-scheme: light;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  :focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
   }
 
   body {
@@ -133,21 +127,15 @@
 
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-heading);
-  }
-}
-
-@layer utilities {
-  .text-gradient {
-    @apply bg-clip-text text-transparent;
-    background-image: var(--gradient-accent);
+    @apply font-semibold;
   }
 
-  .glow-border {
-    box-shadow: var(--shadow-glow);
+  h2 {
+    @apply text-3xl md:text-4xl tracking-[-0.01em];
   }
 
-  .card-gradient {
-    background: var(--gradient-card);
+  h3 {
+    @apply text-xl;
   }
 }
 

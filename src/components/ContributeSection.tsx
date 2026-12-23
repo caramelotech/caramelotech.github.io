@@ -1,29 +1,62 @@
+import { ArrowUpRight } from "lucide-react";
 import { ways } from "@/data/contribute";
+
+const [featured, ...others] = ways;
+
+const Arrow = () => (
+  <ArrowUpRight
+    aria-hidden="true"
+    className="h-5 w-5 shrink-0 motion-safe:transition-transform motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5"
+  />
+);
 
 const ContributeSection = () => {
   return (
-    <div className="max-w-4xl mx-auto text-center">
-      <h3 className="text-2xl md:text-3xl font-bold font-heading mb-4">
-        🤝 Como <span className="text-gradient">contribuir</span>
-      </h3>
-      <p className="text-muted-foreground mb-12 text-lg">
-        Nenhuma contribuição é pequena demais -{" "}
-        <span className="text-primary font-semibold">crescemos juntos!</span>
+    <div className="max-w-6xl 2xl:max-w-7xl mx-auto">
+      <h2 className="mb-4">Como dar uma patinha</h2>
+      <p className="text-muted-foreground text-lg mb-12 max-w-[60ch]">
+        Escolha o seu jeito de ajudar. Nenhuma contribuição é pequena demais.
       </p>
 
-      <div className="grid sm:grid-cols-2 gap-4">
-        {ways.map((w) => (
-          <div
-            key={w.text}
-            className="flex items-center gap-4 p-6 rounded-xl card-gradient border border-border hover:border-primary/40 transition-all duration-300 text-left"
+      <ul className="grid md:grid-cols-2 gap-4">
+        <li className="md:row-span-3">
+          <a
+            href={featured.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group h-full flex flex-col justify-between gap-12 rounded-xl bg-primary p-6 md:p-8 text-primary-foreground transition-colors hover:bg-primary/90"
           >
-            <div className="text-primary">
-              <w.Icon className="h-6 w-6" />
-            </div>
-            <span className="text-foreground font-medium">{w.text}</span>
-          </div>
+            <span className="flex items-start justify-between">
+              <featured.Icon aria-hidden="true" className="h-16 w-16" />
+              <Arrow />
+            </span>
+            <span>
+              <span className="block mb-2 font-heading font-semibold text-2xl md:text-3xl">
+                {featured.title}
+              </span>
+              <span className="block text-lg max-w-[40ch]">{featured.description}</span>
+            </span>
+          </a>
+        </li>
+
+        {others.map(({ Icon, title, description, href }) => (
+          <li key={title}>
+            <a
+              href={href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group h-full flex items-start gap-4 rounded-xl border border-border bg-card p-6 transition-colors hover:bg-accent hover:border-caramelo"
+            >
+              <Icon aria-hidden="true" className="h-5 w-5 mt-1 shrink-0 text-caramelo" />
+              <span className="flex-1">
+                <span className="block mb-1 font-heading font-semibold text-xl">{title}</span>
+                <span className="block text-muted-foreground">{description}</span>
+              </span>
+              <Arrow />
+            </a>
+          </li>
         ))}
-      </div>
+      </ul>
     </div>
   );
 };

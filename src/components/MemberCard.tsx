@@ -1,5 +1,6 @@
 import { Globe, Linkedin, Instagram, Github } from "lucide-react";
 import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
+import Tag from "@/components/Tag";
 import type { Member } from "@/types/member";
 import { resolveImagePath } from "@/utils/path";
 
@@ -15,16 +16,10 @@ const SocialLink = ({ href, icon, label }: SocialLinkProps) => (
     target="_blank"
     rel="noopener noreferrer"
     aria-label={label}
-    className="text-muted-foreground hover:text-primary transition-colors"
+    className="p-2.5 rounded-md text-muted-foreground hover:text-foreground hover:bg-accent transition-colors"
   >
     {icon}
   </a>
-);
-
-const MemberTag = ({ label }: { label: string }) => (
-  <span className="inline-flex items-center px-3 py-1 rounded-full border border-border bg-muted/50 text-xs font-medium text-foreground">
-    {label}
-  </span>
 );
 
 const MemberCard = ({ member }: { member: Member }) => {
@@ -35,56 +30,56 @@ const MemberCard = ({ member }: { member: Member }) => {
     .slice(0, 2);
 
   return (
-    <div className="card-gradient rounded-xl border border-border p-6 flex flex-col items-center text-center gap-4 h-full">
-      <Avatar className="h-20 w-20 border-2 border-primary/30">
+    <div className="h-full rounded-xl border border-border bg-card p-6 flex flex-col gap-4">
+      <Avatar className="h-32 w-32 bg-muted">
         <AvatarImage src={resolveImagePath(member.photo)} alt={member.name} loading="lazy" />
-        <AvatarFallback className="bg-muted text-foreground text-lg font-bold">
+        <AvatarFallback className="bg-muted text-foreground text-lg font-semibold">
           {initials}
         </AvatarFallback>
       </Avatar>
 
       <div className="flex-1 flex flex-col gap-2">
-        <h3 className="text-lg font-bold font-heading text-foreground">
+        <h3 className="text-lg">
           {member.name}
         </h3>
-        <p className="text-sm text-muted-foreground leading-relaxed">
+        <p className="text-muted-foreground">
           {member.description}
         </p>
 
-        <div className="flex flex-wrap justify-center gap-2 mt-2">
+        <div className="flex flex-wrap gap-2 mt-2">
           {member.tags.map((tag) => (
-            <MemberTag key={tag} label={tag} />
+            <Tag key={tag}>{tag}</Tag>
           ))}
         </div>
       </div>
 
-      <div className="flex gap-3 mt-2">
+      <div className="flex -ml-2.5 -mb-2.5">
         {member.website && (
           <SocialLink
             href={member.website}
             icon={<Globe className="h-5 w-5" />}
-            label="Site pessoal"
+            label={`Site pessoal de ${member.name}`}
           />
         )}
         {member.linkedin && (
           <SocialLink
             href={member.linkedin}
             icon={<Linkedin className="h-5 w-5" />}
-            label="LinkedIn"
+            label={`LinkedIn de ${member.name}`}
           />
         )}
         {member.instagram && (
           <SocialLink
             href={member.instagram}
             icon={<Instagram className="h-5 w-5" />}
-            label="Instagram"
+            label={`Instagram de ${member.name}`}
           />
         )}
         {member.github && (
           <SocialLink
             href={member.github}
             icon={<Github className="h-5 w-5" />}
-            label="GitHub"
+            label={`GitHub de ${member.name}`}
           />
         )}
       </div>

@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import Navbar from "@/components/Navbar";
 import HeroSection from "@/components/HeroSection";
 import AboutSection from "@/components/AboutSection";
@@ -8,63 +9,45 @@ import ContributeSection from "@/components/ContributeSection";
 import JoinSection from "@/components/JoinSection";
 import Footer from "@/components/Footer";
 
-const SectionDivider = () => (
-  <div className="max-w-xs mx-auto border-t border-border/40" />
-);
-
 const Index = () => {
+  // A seção ainda não existe quando o navegador procura a âncora da URL no carregamento.
+  useEffect(() => {
+    document.getElementById(window.location.hash.slice(1))?.scrollIntoView({ behavior: "instant" });
+  }, []);
+
   return (
     <div className="min-h-screen bg-background">
       <Navbar />
-      <HeroSection />
-      <AboutSection />
+      <main>
+        <HeroSection />
+        <AboutSection />
 
-      {/* O que fazemos + Projetos */}
-      <section id="oque-fazemos" className="py-24 px-4 relative">
-        <div className="absolute inset-0 bg-primary/[0.02]" />
-        <div className="relative z-10">
-          <h2 className="text-3xl md:text-5xl font-bold font-heading text-center mb-16">
-            🚀 Nossas <span className="text-gradient">Atividades & Projetos</span>
-          </h2>
-
-          <WhatWeDoSection />
-
-          <div className="py-16">
-            <SectionDivider />
-          </div>
-
-          <ProjectsSection />
-        </div>
-      </section>
-
-      {/* Contribuir + Membros + Junte-se */}
-      <section id="comunidade" className="py-24 px-4">
-        <div className="max-w-6xl mx-auto">
-          <h2 className="text-3xl md:text-5xl font-bold font-heading text-center mb-16">
-            🐾 Nossa <span className="text-gradient">Comunidade</span>
-          </h2>
-
-          <MembersSection />
-
+        <section id="oque-fazemos" className="py-16 md:py-24 px-4 border-t border-border">
+          <div className="max-w-6xl 2xl:max-w-7xl mx-auto">
+            <h2 className="mb-4">O que a gente apronta</h2>
+            <WhatWeDoSection />
+            <ProjectsSection />
           </div>
         </section>
 
-        {/* Faixa destacada - Como contribuir */}
-        <section className="py-20 px-4 relative">
-          <div className="absolute inset-0 bg-primary/[0.02]" />
-          <div className="relative z-10">
-            <ContributeSection />
-          </div>
-
-        </section>
-
-        {/* Junte-se a nós */}
-        <section className="py-20 px-4">
-          <div className="max-w-6xl mx-auto">
-            <JoinSection />
+        <section id="comunidade" className="py-16 md:py-24 px-4 border-t border-border">
+          <div className="max-w-6xl 2xl:max-w-7xl mx-auto">
+            <h2 className="mb-4">Conheça a matilha</h2>
+            <p className="text-muted-foreground text-lg mb-12">
+              Quem faz a Caramelo Tech acontecer. A ordem muda a cada visita.
+            </p>
+            <MembersSection />
           </div>
         </section>
 
+        <section id="contribuir" className="py-16 md:py-24 px-4 border-t border-border">
+          <ContributeSection />
+        </section>
+
+        <section className="py-16 md:py-24 px-4 bg-card border-t border-border">
+          <JoinSection />
+        </section>
+      </main>
       <Footer />
     </div>
   );

@@ -23,7 +23,7 @@ const ThemeToggle = () => {
   return (
     <button
       onClick={() => setLight(!light)}
-      className="p-2 rounded-md text-muted-foreground hover:text-primary transition-colors"
+      className="p-3 rounded-md text-muted-foreground hover:text-foreground transition-colors"
       aria-label="Alternar tema"
     >
       {light ? <Moon className="h-5 w-5" /> : <Sun className="h-5 w-5" />}

@@ -12,7 +12,7 @@ export const activities: Activity[] = [
   { Icon: Sprout, text: "Aprender novas tecnologias" },
   { Icon: Lightbulb, text: "Experimentar com ideias" },
   { Icon: GitFork, text: "Contribuir para open source" },
-  { Icon: PartyPopper, text: "Se divertir e fazer amigos" },
+  { Icon: PartyPopper, text: "Se divertir no caminho" },
 ];
 
 export const roles: string[] = ["QA", "Backend", "Frontend", "Fullstack", "Designers", "Analista de Dados", "Cientista de Dados", "Product Manager"];

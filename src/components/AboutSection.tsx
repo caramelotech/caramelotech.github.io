@@ -7,10 +7,9 @@ const AboutSection = () => {
     <section id="about" aria-labelledby="about-title" className="py-16 md:py-24 px-4 border-t border-border">
       <div className="max-w-6xl 2xl:max-w-7xl mx-auto grid md:grid-cols-[2fr_3fr] gap-12 md:gap-16">
         <div>
-          <h2 id="about-title" className="mb-4">Sem pedigree, com muita curiosidade</h2>
+          <h2 id="about-title" className="mb-4">Projeto real ensina mais do que exemplo solto</h2>
           <p className="text-muted-foreground text-xl max-w-[40ch]">
-            Somos uma comunidade brasileira de tecnologia. A gente programa junto, deixa o código
-            aberto e se diverte no caminho.
+            Por isso a gente constrói em conjunto e deixa o código aberto.
           </p>
         </div>
 

@@ -1,7 +1,6 @@
-import carameloMascot from "@/assets/caramelo-mascot.png";
-import { MapPin } from "lucide-react";
-import CollarTag from "@/components/CollarTag";
-import SocialButtons from "@/components/SocialButtons";
+import carameloMascot from "@/assets/caramelo-mascot-outline.png";
+import { Github } from "lucide-react";
+import { Button } from "@/components/ui/button";
 
 const HeroSection = () => {
   return (
@@ -12,20 +11,22 @@ const HeroSection = () => {
             Aqui se aprende tecnologia em matilha
           </h1>
 
-          <p className="text-xl text-muted-foreground mb-6 max-w-[48ch]">
-            A Caramelo Tech é um cantinho acolhedor da internet onde amigos se juntam para aprender,
-            construir e compartilhar conhecimento.
+          <p className="text-xl text-muted-foreground mb-8 max-w-[48ch]">
+            Somos uma comunidade open source de Fortaleza. A gente constrói jogos, apps e materiais
+            de estudo no GitHub, e você pode contribuir com qualquer um deles.
           </p>
 
-          <p className="flex flex-wrap items-center gap-x-3 gap-y-2 mb-8">
-            <CollarTag className="py-1 pl-2.5 pr-3 text-sm">
-              <MapPin aria-hidden="true" className="h-4 w-4" />
-              Fortaleza, Ceará
-            </CollarTag>
-            abertos ao mundo
-          </p>
-
-          <SocialButtons />
+          <div className="flex flex-wrap gap-3">
+            <Button asChild size="lg" className="text-base">
+              <a href="#projects">Escolher um projeto</a>
+            </Button>
+            <Button asChild variant="outline" size="lg" className="text-base">
+              <a href="https://github.com/caramelotech" target="_blank" rel="noopener noreferrer">
+                <Github />
+                Ver no GitHub
+              </a>
+            </Button>
+          </div>
         </div>
 
         {/* Sized by the viewport height so the whole hero fits on screen */}
@@ -33,8 +34,8 @@ const HeroSection = () => {
           id="hero-mascot"
           src={carameloMascot}
           alt="Mascote da Caramelo Tech: um vira-lata caramelo sorrindo, com fones de ouvido"
-          width={832}
-          height={832}
+          width={872}
+          height={872}
           className="w-[clamp(7rem,calc(100svh-36rem),18rem)] sm:w-[min(100%,70svh)] h-auto sm:justify-self-center"
         />
       </div>

@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { Menu, X } from "lucide-react";
-import carameloMascot from "@/assets/caramelo-mascot.png";
+import logoDark from "@/assets/logo-dark.svg";
+import logoLight from "@/assets/logo-light.svg";
 import ThemeToggle from "@/components/ThemeToggle";
 import { navLinks } from "@/data/navigation";
 
@@ -35,11 +36,9 @@ const Navbar = () => {
   return (
     <header id="navbar" className="fixed top-0 left-0 right-0 z-50 px-4 bg-background border-b border-border">
       <div className="max-w-6xl 2xl:max-w-7xl mx-auto h-16 flex items-center justify-between">
-        <a href="#" className="flex items-center gap-2">
-          <img src={carameloMascot} alt="" width={32} height={32} />
-          <span className="font-bold text-lg text-foreground">
-            Caramelo <span className="text-link">Tech</span>
-          </span>
+        <a href="#" className="shrink-0">
+          <img src={logoDark} alt="Caramelo Tech" width={173} height={28} className="[.light_&]:hidden" />
+          <img src={logoLight} alt="Caramelo Tech" width={173} height={28} className="hidden [.light_&]:block" />
         </a>
 
         {/* Desktop */}

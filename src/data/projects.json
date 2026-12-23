@@ -1,8 +1,27 @@
 [
   {
+    "id": "flaguinho",
+    "name": "Flaguinho",
+    "description": "Liga e desliga features sem refazer o deploy.",
+    "tags": ["Go"],
+    "github": "https://github.com/caramelotech/flaguinho",
+    "status": "active",
+    "category": "project"
+  },
+  {
+    "id": "bitlang",
+    "name": "BitLang",
+    "description": "Ensina inglês em unidades curtas, com quiz e revisão.",
+    "tags": ["TypeScript"],
+    "github": "https://github.com/caramelotech/bitlang",
+    "demo": "https://caramelotech.com.br/bitlang/",
+    "status": "active",
+    "category": "project"
+  },
+  {
     "id": "snake-battle",
     "name": "Snake Battle",
-    "description": "Versão moderna e competitiva do clássico jogo da cobrinha. Duas cobras competem em um mapa fechado, comendo frutas para crescer enquanto evitam colisões.",
+    "description": "Duas cobrinhas disputam o mesmo mapa fechado. Coma frutas para crescer e não bata em nada.",
     "tags": ["Phaser 3", "TypeScript", "Socket.io", "Express"],
     "github": "https://github.com/caramelotech/snake-battle",
     "demo": "https://caramelotech.com.br/snake-battle",
@@ -12,7 +31,7 @@
   {
     "id": "migles",
     "name": "Migles",
-    "description": "App multiplataforma para gerenciamento de eventos sociais. Permite que grupos organizem eventos com RSVP, waitlist e gestão de membros.",
+    "description": "Organize eventos em grupo, com confirmação de presença e lista de espera.",
     "tags": ["NestJS", "React Native", "React", "Prisma", "PostgreSQL"],
     "github": "https://github.com/caramelotech/migles",
     "status": "wip",
@@ -21,7 +40,7 @@
   {
     "id": "chapadinhos",
     "name": "Chapadinhos",
-    "description": "Plataforma web-native open-source para desafios de atividade física entre amigos. Participantes registram atividades diárias, acumulam pontos e competem em leaderboards em tempo real.",
+    "description": "Crie desafios de atividade física entre amigos. Cada atividade registrada vale pontos no ranking.",
     "tags": ["Fitness", "Social", "React", "Node.js", "PostgreSQL"],
     "github": "https://github.com/caramelotech/chapadinhos.github.io",
     "demo": "https://chapadinhos.vercel.app/",

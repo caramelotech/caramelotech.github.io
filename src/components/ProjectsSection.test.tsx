@@ -1,9 +1,9 @@
 import { render } from "@testing-library/react";
 import { expect, test } from "vitest";
-import ProjectsSection from "./ProjectsSection";
+import { LabsSection } from "./ProjectsSection";
 
 // jsdom has no layout engine, so these tests check the classes that define the grid.
-const renderLabs = () => render(<ProjectsSection />).container.querySelector("#labs ul")!;
+const renderLabs = () => render(<LabsSection />).container.querySelector("ul")!;
 
 test("labs use one column on small screens and two from lg up", () => {
   const columns = [...renderLabs().classList].filter((name) => name.includes("grid-cols-"));

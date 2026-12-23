@@ -4,6 +4,9 @@ import { Button } from "@/components/ui/button";
 import CollarTag from "@/components/CollarTag";
 import Tag from "@/components/Tag";
 import type { Project } from "@/types/project";
+import { resolveImagePath } from "@/utils/path";
+
+const names = new Intl.ListFormat("pt-BR");
 
 const statusLabels: Record<string, string> = {
   wip: "Em desenvolvimento",
@@ -28,76 +31,90 @@ const StatusBadge = ({ status }: { status?: string }) =>
     </CollarTag>
   ) : null;
 
-const ProjectLinks = ({ project, demoLabel }: { project: Project; demoLabel: string }) => (
-  <div className="flex flex-wrap gap-2">
-    <Button variant="outline" size="sm" asChild>
-      <a
-        href={project.github}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label={`Código de ${project.name}`}
-      >
-        <Github />
-        Código
-      </a>
-    </Button>
-    {project.demo && (
-      <Button variant="outline" size="sm" asChild>
-        <a
-          href={project.demo}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label={`${demoLabel}: ${project.name}`}
-        >
-          <ExternalLink />
-          {demoLabel}
-        </a>
-      </Button>
-    )}
-  </div>
-);
-
 export const ProjectCard = ({ project }: { project: Project }) => {
   const Icon = icons[project.id];
   return (
-    <li id={`project-${project.id}`} className="rounded-xl border border-border bg-card p-6 flex flex-col gap-4">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <h4 className="flex items-center gap-2">
-          {Icon && <Icon aria-hidden="true" className="h-5 w-5" />}
-          {project.name}
-        </h4>
-        <StatusBadge status={project.status} />
+    <li id={`project-${project.id}`} className="rounded-xl bg-card p-3 flex flex-col">
+      {project.image && (
+        <img
+          src={resolveImagePath(project.image)}
+          alt=""
+          width={1120}
+          height={560}
+          loading="lazy"
+          className="w-full aspect-[5/2] sm:aspect-[2/1] object-cover object-top rounded-md"
+        />
+      )}
+
+      <div className="flex-1 p-3 pt-5 flex flex-col gap-4">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h3 className="flex items-center gap-2">
+            {Icon && <Icon aria-hidden="true" className="h-5 w-5" />}
+            {project.name}
+          </h3>
+          <StatusBadge status={project.status} />
+        </div>
+
+        <div className="flex-1">
+          <p className="mb-2">{project.description}</p>
+          <p className="text-sm text-muted-foreground">Feito por {names.format(project.contributors)}</p>
+        </div>
+
+        <div className="flex flex-wrap gap-2">
+          {project.tags.map((tag) => (
+            <Tag key={tag}>{tag}</Tag>
+          ))}
+        </div>
+
+        <div className="flex flex-wrap gap-2">
+          {project.demo && (
+            <Button variant="outline" size="sm" asChild>
+              <a href={project.demo} target="_blank" rel="noopener noreferrer" aria-label={`Abrir ${project.name}`}>
+                <ExternalLink />
+                Abrir
+              </a>
+            </Button>
+          )}
+          <Button variant="outline" size="sm" asChild>
+            <a href={project.github} target="_blank" rel="noopener noreferrer" aria-label={`Ver código de ${project.name}`}>
+              <Github />
+              Ver código
+            </a>
+          </Button>
+        </div>
       </div>
-
-      <p className="text-muted-foreground flex-1">{project.description}</p>
-
-      <div className="flex flex-wrap gap-2">
-        {project.tags.map((tag) => (
-          <Tag key={tag}>{tag}</Tag>
-        ))}
-      </div>
-
-      <ProjectLinks project={project} demoLabel="Demo" />
     </li>
   );
 };
 
 export const LabRow = ({ project }: { project: Project }) => (
-  <li id={`project-${project.id}`} className="grid lg:grid-cols-[1fr_auto] lg:grid-rows-[auto_1fr] gap-x-8 gap-y-3 py-6 border-t border-border">
+  <li id={`project-${project.id}`} className="flex flex-col gap-2 py-6 border-t border-border">
     <div className="flex flex-wrap items-center gap-2">
-      <h4>{project.name}</h4>
+      <h3>{project.name}</h3>
+      {project.startHere && <CollarTag>Bom para começar</CollarTag>}
       <StatusBadge status={project.status} />
     </div>
 
-    <div className="lg:row-start-2 lg:col-span-2">
-      <p className="text-muted-foreground max-w-[65ch] mb-3">{project.description}</p>
-      <div className="flex flex-wrap gap-2">
-        {project.tags.map((tag) => (
-          <Tag key={tag}>{tag}</Tag>
-        ))}
-      </div>
-    </div>
+    <p className="text-muted-foreground max-w-[60ch]">{project.description}</p>
 
-    <ProjectLinks project={project} demoLabel="Abrir lab" />
+    <div className="mt-1 flex flex-wrap items-center gap-x-6 gap-y-2">
+      {project.demo && (
+        <Button variant="outline" size="sm" asChild>
+          <a href={project.demo} target="_blank" rel="noopener noreferrer" aria-label={`Abrir lab: ${project.name}`}>
+            <ExternalLink />
+            Abrir lab
+          </a>
+        </Button>
+      )}
+      <a
+        href={project.github}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={`Ver código de ${project.name}`}
+        className="py-3 text-sm text-link underline underline-offset-4 hover:no-underline"
+      >
+        Ver código
+      </a>
+    </div>
   </li>
 );

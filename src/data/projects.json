@@ -6,7 +6,10 @@
     "tags": ["Go"],
     "github": "https://github.com/caramelotech/flaguinho",
     "status": "active",
-    "category": "project"
+    "category": "project",
+    "contributors": ["Daniele Araújo"],
+    "demo": "https://caramelotech.com.br/flaguinho/",
+    "image": "/projects/flaguinho.webp"
   },
   {
     "id": "bitlang",
@@ -16,102 +19,71 @@
     "github": "https://github.com/caramelotech/bitlang",
     "demo": "https://caramelotech.com.br/bitlang/",
     "status": "active",
-    "category": "project"
+    "category": "project",
+    "contributors": ["Daniele Araújo"],
+    "image": "/projects/bitlang.webp"
   },
   {
     "id": "snake-battle",
     "name": "Snake Battle",
     "description": "Duas cobrinhas disputam o mesmo mapa fechado. Coma frutas para crescer e não bata em nada.",
-    "tags": ["Phaser 3", "TypeScript", "Socket.io", "Express"],
+    "tags": ["Phaser 3", "TypeScript", "Socket.io"],
     "github": "https://github.com/caramelotech/snake-battle",
     "demo": "https://caramelotech.com.br/snake-battle",
     "status": "wip",
-    "category": "project"
+    "category": "project",
+    "contributors": ["Daniele Araújo", "Natanael Ferreira"],
+    "image": "/projects/snake-battle.webp"
   },
   {
     "id": "migles",
     "name": "Migles",
     "description": "Organize eventos em grupo, com confirmação de presença e lista de espera.",
-    "tags": ["NestJS", "React Native", "React", "Prisma", "PostgreSQL"],
+    "tags": ["NestJS", "React Native", "PostgreSQL"],
     "github": "https://github.com/caramelotech/migles",
     "status": "wip",
-    "category": "project"
+    "category": "project",
+    "contributors": ["Daniele Araújo", "Joice Nunes"],
+    "demo": "https://migles.vercel.app/",
+    "image": "/projects/migles.webp"
   },
   {
     "id": "chapadinhos",
     "name": "Chapadinhos",
     "description": "Crie desafios de atividade física entre amigos. Cada atividade registrada vale pontos no ranking.",
-    "tags": ["Fitness", "Social", "React", "Node.js", "PostgreSQL"],
-    "github": "https://github.com/caramelotech/chapadinhos.github.io",
+    "tags": ["Next.js", "TypeScript"],
+    "github": "https://github.com/caramelotech/chapadinhos",
     "demo": "https://chapadinhos.vercel.app/",
     "status": "wip",
-    "category": "project"
+    "category": "project",
+    "contributors": ["Joice Nunes", "Daniele Araújo", "Matheus Alves"],
+    "image": "/projects/chapadinhos.webp"
   },
   {
     "id": "caramelotech-site",
     "name": "Caramelo Tech Site",
-    "description": "Site institucional da comunidade Caramelo Tech, construído de forma colaborativa e open source.",
-    "tags": ["React", "TypeScript", "Tailwind CSS", "Vite"],
+    "description": "O site que você está vendo. Um bom lugar para a primeira contribuição.",
+    "tags": ["React", "TypeScript", "Tailwind CSS"],
     "github": "https://github.com/caramelotech/caramelotech.github.io",
-    "demo": "https://caramelotech.com.br",
     "status": "active",
-    "category": "project"
-  },
-  {
-    "id": "clojure-labs",
-    "name": "Clojure Labs",
-    "description": "Programação funcional na prática, com exercícios, exemplos e anotações.",
-    "tags": ["Clojure", "Programação Funcional", "Backend"],
-    "github": "https://github.com/caramelotech/clojure-labs",
-    "demo": "https://caramelotech.com.br/labs/clojure",
-    "status": "active",
-    "category": "lab"
+    "category": "project",
+    "contributors": ["Daniele Araújo", "Izabelle Derrihú", "Yuri Mota"],
+    "image": "/projects/caramelotech-site.webp"
   },
   {
     "id": "web-dev-labs",
     "name": "Web Dev Labs",
-    "description": "HTML, CSS, JavaScript e frameworks modernos, com exercícios práticos.",
-    "tags": ["HTML", "CSS", "JavaScript"],
+    "description": "HTML, CSS e JavaScript do zero. Depois, APIs, bancos de dados e arquitetura.",
     "github": "https://github.com/caramelotech/web-dev-labs",
     "demo": "https://caramelotech.com.br/labs/web-dev",
     "status": "active",
-    "category": "lab"
-  },
-  {
-    "id": "ruby-labs",
-    "name": "Ruby Labs",
-    "description": "Exercícios, exemplos e anotações para praticar Ruby.",
-    "tags": ["Ruby", "Programação Orientada a Objetos", "Backend"],
-    "github": "https://github.com/caramelotech/ruby-labs",
-    "demo": "https://caramelotech.com.br/labs/ruby",
-    "status": "active",
-    "category": "lab"
-  },
-  {
-    "id": "ai-labs",
-    "name": "AI Labs",
-    "description": "Materiais introdutórios, projetos práticos e anotações para quem está começando em IA.",
-    "tags": ["Python", "Machine Learning", "AI"],
-    "github": "https://github.com/caramelotech/ai-labs",
-    "demo": "https://caramelotech.com.br/labs/ai",
-    "status": "active",
-    "category": "lab"
-  },
-  {
-    "id": "qa-labs",
-    "name": "QA Labs",
-    "description": "Exercícios de testes, automação e boas práticas de qualidade de software.",
-    "tags": ["QA", "Testing", "Automação"],
-    "github": "https://github.com/caramelotech/qa-labs",
-    "demo": "https://caramelotech.com.br/labs/qa",
-    "status": "active",
-    "category": "lab"
+    "category": "lab",
+    "startHere": true
   },
   {
     "id": "java-labs",
     "name": "Java Labs",
-    "description": "Exercícios, exemplos e anotações para praticar Java.",
-    "tags": ["Java", "Programação Orientada a Objetos", "Backend"],
+    "description": "Da base da linguagem à orientação a objetos, até criar APIs com Spring Boot.",
     "github": "https://github.com/caramelotech/java-labs",
     "demo": "https://caramelotech.com.br/labs/java",
     "status": "active",
@@ -120,10 +92,45 @@
   {
     "id": "data-labs",
     "name": "Data Labs",
-    "description": "Ciência de dados na prática, com exercícios, exemplos e anotações.",
-    "tags": ["Data Science", "Python", "Machine Learning"],
+    "description": "SQL do zero, Power BI e ciência de dados com Python.",
     "github": "https://github.com/caramelotech/data-labs",
     "demo": "https://caramelotech.com.br/labs/data",
+    "status": "active",
+    "category": "lab"
+  },
+  {
+    "id": "ai-labs",
+    "name": "AI Labs",
+    "description": "Como a IA funciona, como escrever bons prompts e como criar agentes.",
+    "github": "https://github.com/caramelotech/ai-labs",
+    "demo": "https://caramelotech.com.br/labs/ai",
+    "status": "active",
+    "category": "lab"
+  },
+  {
+    "id": "qa-labs",
+    "name": "QA Labs",
+    "description": "Mentalidade de teste, TDD, BDD e automação com Playwright.",
+    "github": "https://github.com/caramelotech/qa-labs",
+    "demo": "https://caramelotech.com.br/labs/qa",
+    "status": "active",
+    "category": "lab"
+  },
+  {
+    "id": "ruby-labs",
+    "name": "Ruby Labs",
+    "description": "Primeiros passos em Ruby e o uso dele em automação de testes.",
+    "github": "https://github.com/caramelotech/ruby-labs",
+    "demo": "https://caramelotech.com.br/labs/ruby",
+    "status": "active",
+    "category": "lab"
+  },
+  {
+    "id": "clojure-labs",
+    "name": "Clojure Labs",
+    "description": "Programação funcional na prática: coleções, concorrência e testes.",
+    "github": "https://github.com/caramelotech/clojure-labs",
+    "demo": "https://caramelotech.com.br/labs/clojure",
     "status": "active",
     "category": "lab"
   }

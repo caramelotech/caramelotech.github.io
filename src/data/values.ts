@@ -7,8 +7,8 @@ export interface Value {
 }
 
 export const values: Value[] = [
-  { Icon: HeartHandshake, text: "Colaboração acima de competição" },
+  { Icon: HeartHandshake, text: "Colaboração antes de competição" },
   { Icon: Wrench, text: "Aprender fazendo" },
   { Icon: Shapes, text: "Diversidade de ideias e pessoas" },
-  { Icon: Gamepad2, text: "Se divertir enquanto coda" },
+  { Icon: Gamepad2, text: "Diversão enquanto programa" },
 ];

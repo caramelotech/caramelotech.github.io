@@ -23,9 +23,9 @@ class ErrorBoundary extends Component<Props, State> {
       return (
         <main id="error-page" className="flex min-h-screen items-center justify-center px-4 bg-background">
           <div className="text-center">
-            <h1 className="mb-4">Algo deu errado</h1>
+            <h1 className="mb-4">Não conseguimos abrir a página</h1>
             <p className="mb-4 text-xl text-muted-foreground">
-              Recarregue a página ou volte para o início.
+              Recarregue ou volte para o início.
             </p>
             <a href="/" className="inline-block py-1 text-link underline hover:no-underline">
               Voltar para o início

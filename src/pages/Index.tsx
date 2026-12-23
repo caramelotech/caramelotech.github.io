@@ -24,7 +24,7 @@ const Index = () => {
 
         <section id="activities" aria-labelledby="activities-title" className="py-16 md:py-24 px-4 border-t border-border">
           <div className="max-w-6xl 2xl:max-w-7xl mx-auto">
-            <h2 id="activities-title" className="mb-4">O que a gente apronta</h2>
+            <h2 id="activities-title" className="mb-4">O que a gente constrói</h2>
             <WhatWeDoSection />
             <ProjectsSection />
           </div>
@@ -32,9 +32,9 @@ const Index = () => {
 
         <section id="community" aria-labelledby="community-title" className="py-16 md:py-24 px-4 border-t border-border">
           <div className="max-w-6xl 2xl:max-w-7xl mx-auto">
-            <h2 id="community-title" className="mb-4">Conheça a matilha</h2>
+            <h2 id="community-title" className="mb-4">Quem faz a Caramelo Tech</h2>
             <p className="text-muted-foreground text-xl mb-12">
-              Quem faz a Caramelo Tech acontecer. A ordem muda a cada visita.
+              A ordem muda a cada visita.
             </p>
             <MembersSection />
           </div>

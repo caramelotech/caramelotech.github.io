@@ -14,13 +14,13 @@ export const contributeWays: ContributeWay[] = [
     Icon: GitPullRequest,
     title: "Envie um pull request",
     description:
-      "Escolha um repositório, faça um fork e mande sua mudança. Corrigir uma vírgula também conta.",
+      "Escolha um repositório, faça um fork (a sua cópia do projeto) e mande sua mudança.",
     href: "https://github.com/orgs/caramelotech/repositories",
   },
   {
     Icon: Bug,
-    title: "Fareje um bug",
-    description: "Achou algo estranho? Conte o que aconteceu numa issue do projeto.",
+    title: "Relate um bug",
+    description: "Achou algo estranho? Conte o que aconteceu em uma issue do projeto.",
     href: "https://github.com/orgs/caramelotech/repositories",
   },
   {
@@ -32,7 +32,7 @@ export const contributeWays: ContributeWay[] = [
   {
     Icon: Star,
     title: "Dê uma estrela",
-    description: "É o nosso biscoito. Deixe uma nos repos que curtir.",
+    description: "Deixe uma nos repositórios de que você gostar.",
     href: "https://github.com/caramelotech",
   },
 ];

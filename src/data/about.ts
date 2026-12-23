@@ -6,15 +6,18 @@ export interface Highlight {
 /** The first item is featured. */
 export const highlights: Highlight[] = [
   {
-    title: "Todo mundo é bem-vindo",
-    description: "Está começando? Pergunte sem medo. Já tem estrada? Ajude quem chegou agora.",
+    title: "Experiência que dá para mostrar",
+    description:
+      "Seu pull request fica público no GitHub, com seu nome. Na próxima entrevista, você abre o link e explica o que fez.",
   },
   {
-    title: "Mentes curiosas",
-    description: "A gente adora criar, aprender e se ajudar.",
+    title: "Começando ou com estrada",
+    description:
+      "Está começando? Escolha um dos labs. Já programa? Escolha um projeto e proponha uma melhoria.",
   },
   {
-    title: "De Fortaleza pro mundo",
-    description: "A casinha fica no Ceará, e o portão está aberto para quem quiser colaborar.",
+    title: "De Fortaleza para qualquer lugar",
+    description:
+      "A comunidade nasceu no Ceará e está aberta a quem quiser colaborar, de onde estiver.",
   },
 ];

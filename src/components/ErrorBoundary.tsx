@@ -27,7 +27,7 @@ class ErrorBoundary extends Component<Props, State> {
             <p className="mb-4 text-xl text-muted-foreground">
               Recarregue ou volte para o início.
             </p>
-            <a href="/" className="inline-block py-1 text-link underline hover:no-underline">
+            <a href="/" className="inline-block py-2.5 text-link underline hover:no-underline">
               Voltar para o início
             </a>
           </div>

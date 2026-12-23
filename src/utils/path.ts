@@ -1,4 +1,4 @@
-export const getBasePath = (): string => {
+const getBasePath = (): string => {
   return import.meta.env.BASE_URL || "/";
 };
 

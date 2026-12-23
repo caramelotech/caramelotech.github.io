@@ -61,10 +61,6 @@ export default {
           DEFAULT: color("accent"),
           foreground: color("accent-foreground"),
         },
-        popover: {
-          DEFAULT: color("popover"),
-          foreground: color("popover-foreground"),
-        },
         card: {
           DEFAULT: color("card"),
           foreground: color("card-foreground"),

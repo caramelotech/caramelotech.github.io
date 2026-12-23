@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;600;700&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -6,92 +6,74 @@
 
 
 @layer base {
+  /*
+    Palette: the only place with color values. Copy the hex straight from the brand guide
+    (caramelotech/.github, brand/tokens.css); the guide's name for each color is on the right.
+  */
   :root {
-    --background: 30 15% 8%;
-    --foreground: 40 30% 92%;
+    --caramel: #F2A71B; /* caramelo */
+    --caramel-bright: #FFBC3D; /* caramelo, button hover */
+    --toasted: #8F4E00; /* tostado */
+    --sea: #0F5C6E; /* mar */
+    --sea-light: #6FC3D4; /* mar claro */
+    --coffee: #2B1A10; /* café */
+    --cream: #FBF6EC; /* nata */
+    --cream-soft: #F1EDE4; /* nata suave */
+    --beige: #F3E9D8; /* creme */
+    --graphite: #171411; /* grafite */
+    --graphite-light: #221F1B; /* grafite claro */
+    --cinnamon: #6B5444; /* canela */
+    --sand: #B8AD9F; /* areia */
+    --line-on-light: #DECFB8; /* linha, tema claro */
+    --line-on-dark: #38322D; /* linha, tema escuro */
+    --field-on-light: #8A7562; /* borda de campo, tema claro */
+    --field-on-dark: #8C867E; /* borda de campo, tema escuro */
+    --error-on-light: #B3261E; /* erro, tema claro */
+    --error-on-dark: #FFB4A8; /* erro, tema escuro */
+  }
 
-    --card: 30 12% 12%;
-    --card-foreground: 40 30% 92%;
-
-    --popover: 30 12% 12%;
-    --popover-foreground: 40 30% 92%;
-
-    --primary: 40 90% 55%;
-    --primary-foreground: 30 15% 8%;
-
-    --secondary: 25 60% 35%;
-    --secondary-foreground: 40 30% 92%;
-
-    --muted: 30 10% 16%;
-    --muted-foreground: 30 15% 62%;
-
-    --accent: 30 10% 20%;
-    --accent-foreground: 40 30% 92%;
-
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
-
-    --border: 30 8% 20%;
-    --input: 30 12% 42%;
-    --ring: 40 90% 55%;
-
+  /* Roles: use these in components, through the Tailwind classes (bg-card, text-link...) */
+  :root {
     --radius: 0.75rem;
 
-    /* Caramelo legível como texto: --primary é só para preenchimento */
-    --caramelo: 40 90% 55%;
+    /* Same in both themes */
+    --primary: var(--caramel); /* fills only; for text and links use --link */
+    --primary-hover: var(--caramel-bright);
+    --primary-foreground: var(--coffee);
 
-    --font-heading: 'Space Grotesk', sans-serif;
-    --font-body: 'Inter', sans-serif;
+    /* Follow another role, so they change with the theme on their own */
+    --card-foreground: var(--foreground);
+    --popover: var(--card);
+    --popover-foreground: var(--foreground);
+    --secondary-foreground: var(--background);
+    --muted: var(--border);
+    --accent: var(--border);
+    --accent-foreground: var(--foreground);
+    --destructive-foreground: var(--background);
+    --ring: var(--secondary);
 
-    --sidebar-background: 30 12% 10%;
-    --sidebar-foreground: 40 30% 92%;
-    --sidebar-primary: 40 90% 55%;
-    --sidebar-primary-foreground: 30 15% 8%;
-    --sidebar-accent: 30 10% 16%;
-    --sidebar-accent-foreground: 40 30% 92%;
-    --sidebar-border: 30 12% 20%;
-    --sidebar-ring: 40 90% 55%;
+    /* Dark theme (default) */
+    --background: var(--graphite);
+    --foreground: var(--cream-soft);
+    --card: var(--graphite-light);
+    --muted-foreground: var(--sand);
+    --secondary: var(--sea-light);
+    --link: var(--caramel);
+    --border: var(--line-on-dark);
+    --input: var(--field-on-dark);
+    --destructive: var(--error-on-dark);
   }
 
   .light {
-    --background: 40 30% 96%;
-    --foreground: 30 15% 12%;
-
-    --card: 40 25% 92%;
-    --card-foreground: 30 15% 12%;
-
-    --popover: 40 25% 92%;
-    --popover-foreground: 30 15% 12%;
-
-    --primary: 40 90% 55%;
-    --primary-foreground: 30 15% 8%;
-
-    --secondary: 25 50% 50%;
-    --secondary-foreground: 0 0% 100%;
-
-    --muted: 40 20% 88%;
-    --muted-foreground: 30 12% 34%;
-
-    --accent: 40 20% 86%;
-    --accent-foreground: 30 15% 12%;
-
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 0 0% 100%;
-
-    --border: 36 14% 82%;
-    --input: 30 12% 50%;
-    --ring: 30 85% 28%;
-
-    --caramelo: 30 85% 28%;
-
-    --sidebar-background: 40 25% 94%;
-    --sidebar-foreground: 30 15% 12%;
-    --sidebar-primary: 40 90% 45%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 40 20% 88%;
-    --sidebar-accent-foreground: 30 15% 12%;
-    --sidebar-border: 40 15% 82%;
-    --sidebar-ring: 40 90% 45%;
+    --background: var(--cream);
+    --foreground: var(--coffee);
+    --card: var(--beige);
+    --muted-foreground: var(--cinnamon);
+    --secondary: var(--sea);
+    --link: var(--toasted);
+    --border: var(--line-on-light);
+    --input: var(--field-on-light);
+    --destructive: var(--error-on-light);
   }
 }
 
@@ -102,7 +84,7 @@
 
   html {
     color-scheme: dark;
-    scroll-padding-top: 4rem; /* a navbar fixa não cobre o alvo da âncora nem o foco */
+    scroll-padding-top: 4rem; /* keeps the fixed navbar from covering anchor targets and focus */
   }
 
   html.light {
@@ -116,26 +98,28 @@
   }
 
   :focus-visible {
-    outline: 2px solid hsl(var(--ring));
+    outline: 2px solid var(--ring);
     outline-offset: 2px;
   }
 
   body {
-    @apply bg-background text-foreground;
-    font-family: var(--font-body);
+    @apply bg-background text-foreground text-base;
   }
 
   h1, h2, h3, h4, h5, h6 {
-    font-family: var(--font-heading);
-    @apply font-semibold;
+    @apply font-bold;
+  }
+
+  h1 {
+    @apply text-4xl tracking-[-0.02em];
   }
 
   h2 {
-    @apply text-3xl md:text-4xl tracking-[-0.01em];
+    @apply text-3xl tracking-[-0.01em];
   }
 
-  h3 {
-    @apply text-xl;
+  h3, h4 {
+    @apply text-xl leading-[1.3];
   }
 }
 

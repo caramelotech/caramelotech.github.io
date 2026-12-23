@@ -15,7 +15,7 @@ const TagGroup = ({ title, items }: { title: string; items: string[] }) => (
 const WhatWeDoSection = () => {
   return (
     <div>
-      <p className="text-muted-foreground text-lg mb-12 max-w-[60ch]">
+      <p className="text-muted-foreground text-xl mb-12 max-w-[60ch]">
         A maioria dos nossos projetos é open source. Pode abrir, fuçar no código e contribuir.
       </p>
 
@@ -25,7 +25,7 @@ const WhatWeDoSection = () => {
           <ul className="grid sm:grid-cols-2 gap-x-8 gap-y-5">
             {activities.map(({ Icon, text }) => (
               <li key={text} className="flex items-start gap-3">
-                <Icon aria-hidden="true" className="h-5 w-5 mt-0.5 shrink-0 text-caramelo" />
+                <Icon aria-hidden="true" className="h-5 w-5 mt-0.5 shrink-0 text-secondary" />
                 {text}
               </li>
             ))}

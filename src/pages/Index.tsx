@@ -33,7 +33,7 @@ const Index = () => {
         <section id="comunidade" className="py-16 md:py-24 px-4 border-t border-border">
           <div className="max-w-6xl 2xl:max-w-7xl mx-auto">
             <h2 className="mb-4">Conheça a matilha</h2>
-            <p className="text-muted-foreground text-lg mb-12">
+            <p className="text-muted-foreground text-xl mb-12">
               Quem faz a Caramelo Tech acontecer. A ordem muda a cada visita.
             </p>
             <MembersSection />

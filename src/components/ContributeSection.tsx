@@ -14,7 +14,7 @@ const ContributeSection = () => {
   return (
     <div className="max-w-6xl 2xl:max-w-7xl mx-auto">
       <h2 className="mb-4">Como dar uma patinha</h2>
-      <p className="text-muted-foreground text-lg mb-12 max-w-[60ch]">
+      <p className="text-muted-foreground text-xl mb-12 max-w-[60ch]">
         Escolha o seu jeito de ajudar. Nenhuma contribuição é pequena demais.
       </p>
 
@@ -24,17 +24,17 @@ const ContributeSection = () => {
             href={featured.href}
             target="_blank"
             rel="noopener noreferrer"
-            className="group h-full flex flex-col justify-between gap-12 rounded-xl bg-primary p-6 md:p-8 text-primary-foreground transition-colors hover:bg-primary/90"
+            className="group h-full flex flex-col justify-between gap-12 rounded-xl bg-primary p-6 md:p-8 text-primary-foreground transition-colors hover:bg-primary-hover"
           >
             <span className="flex items-start justify-between">
               <featured.Icon aria-hidden="true" className="h-16 w-16" />
               <Arrow />
             </span>
             <span>
-              <span className="block mb-2 font-heading font-semibold text-2xl md:text-3xl">
+              <span className="block mb-2 font-bold text-2xl">
                 {featured.title}
               </span>
-              <span className="block text-lg max-w-[40ch]">{featured.description}</span>
+              <span className="block text-xl max-w-[40ch]">{featured.description}</span>
             </span>
           </a>
         </li>
@@ -45,11 +45,11 @@ const ContributeSection = () => {
               href={href}
               target="_blank"
               rel="noopener noreferrer"
-              className="group h-full flex items-start gap-4 rounded-xl border border-border bg-card p-6 transition-colors hover:bg-accent hover:border-caramelo"
+              className="group h-full flex items-start gap-4 rounded-xl border border-border bg-card p-6 transition-colors hover:bg-accent hover:border-secondary"
             >
-              <Icon aria-hidden="true" className="h-5 w-5 mt-1 shrink-0 text-caramelo" />
+              <Icon aria-hidden="true" className="h-5 w-5 mt-1 shrink-0 text-secondary" />
               <span className="flex-1">
-                <span className="block mb-1 font-heading font-semibold text-xl">{title}</span>
+                <span className="block mb-1 font-bold text-xl">{title}</span>
                 <span className="block text-muted-foreground">{description}</span>
               </span>
               <Arrow />

@@ -10,7 +10,7 @@ const Footer = () => {
           href="https://github.com/caramelotech"
           target="_blank"
           rel="noopener noreferrer"
-          className="text-caramelo underline underline-offset-4 hover:no-underline"
+          className="text-link underline underline-offset-4 hover:no-underline"
         >
           Caramelo Tech
         </a>

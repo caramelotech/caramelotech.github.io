@@ -9,7 +9,7 @@ const JoinSection = () => {
         <img src={carameloMascot} alt="" width={832} height={832} className="w-32 lg:w-40 h-auto shrink-0" />
         <div>
           <h2 className="mb-4">Vem pra matilha</h2>
-          <p className="text-lg text-muted-foreground mb-8 max-w-[40ch]">
+          <p className="text-xl text-muted-foreground mb-8 max-w-[40ch]">
             Se você gosta de tecnologia e de comunidade, já tem lugar pra você na Caramelo Tech.
           </p>
           <SocialButtons />
@@ -17,8 +17,8 @@ const JoinSection = () => {
       </div>
 
       <div>
-        <h3 className="mb-4 font-body text-base text-muted-foreground">Acreditamos em</h3>
-        <ul className="space-y-3 font-heading font-medium text-xl">
+        <h3 className="mb-4 font-normal text-base text-muted-foreground">Acreditamos em</h3>
+        <ul className="space-y-3 font-semibold text-xl">
           {values.map((value) => (
             <li key={value}>{value}</li>
           ))}

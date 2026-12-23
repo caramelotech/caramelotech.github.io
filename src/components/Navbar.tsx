@@ -37,8 +37,8 @@ const Navbar = () => {
       <div className="max-w-6xl 2xl:max-w-7xl mx-auto h-16 flex items-center justify-between">
         <a href="#" className="flex items-center gap-2">
           <img src={carameloMascot} alt="" width={32} height={32} />
-          <span className="font-heading font-semibold text-lg text-foreground">
-            Caramelo <span className="text-caramelo">Tech</span>
+          <span className="font-bold text-lg text-foreground">
+            Caramelo <span className="text-link">Tech</span>
           </span>
         </a>
 
@@ -51,8 +51,8 @@ const Navbar = () => {
                 key={l.href}
                 href={l.href}
                 aria-current={isActive ? "true" : undefined}
-                className={`py-2 text-sm font-medium underline-offset-8 decoration-2 transition-colors ${
-                  isActive ? "text-caramelo underline" : "text-muted-foreground hover:text-foreground"
+                className={`py-2 text-sm underline-offset-8 decoration-2 transition-colors ${
+                  isActive ? "text-link underline" : "text-muted-foreground hover:text-foreground"
                 }`}
               >
                 {l.label}
@@ -87,8 +87,8 @@ const Navbar = () => {
                 href={l.href}
                 onClick={() => setOpen(false)}
                 aria-current={isActive ? "true" : undefined}
-                className={`block py-3 font-medium underline-offset-8 decoration-2 transition-colors ${
-                  isActive ? "text-caramelo underline" : "text-muted-foreground hover:text-foreground"
+                className={`block py-3 underline-offset-8 decoration-2 transition-colors ${
+                  isActive ? "text-link underline" : "text-muted-foreground hover:text-foreground"
                 }`}
               >
                 {l.label}

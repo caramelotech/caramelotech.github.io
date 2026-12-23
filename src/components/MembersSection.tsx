@@ -42,7 +42,7 @@ const MembersSection = () => {
     <div>
       <a
         href="#contribuir"
-        className="sr-only focus:not-sr-only focus:inline-block focus:mb-4 text-caramelo underline"
+        className="sr-only focus:not-sr-only focus:inline-block focus:mb-4 text-link underline"
       >
         Pular lista de membros
       </a>
@@ -86,7 +86,7 @@ const MembersSection = () => {
           href="https://github.com/caramelotech/caramelotech.github.io/blob/main/.github/CONTRIBUTING.md"
           target="_blank"
           rel="noopener noreferrer"
-          className="text-caramelo underline underline-offset-4 hover:no-underline"
+          className="text-link underline underline-offset-4 hover:no-underline"
         >
           Adicione seu card
         </a>

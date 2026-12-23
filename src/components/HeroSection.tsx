@@ -8,11 +8,11 @@ const HeroSection = () => {
     <section className="min-h-svh flex items-center px-4 pt-20 pb-8">
       <div className="w-full max-w-6xl 2xl:max-w-7xl mx-auto grid sm:grid-cols-[3fr_2fr] items-center gap-6 md:gap-12">
         <div className="order-last sm:order-first">
-          <h1 className="text-4xl md:text-5xl lg:text-6xl 2xl:text-7xl tracking-[-0.02em] mb-4 md:mb-6">
+          <h1 className="mb-4 md:mb-6">
             Aqui se aprende tecnologia em matilha
           </h1>
 
-          <p className="text-lg lg:text-xl text-muted-foreground mb-6 max-w-[48ch]">
+          <p className="text-xl text-muted-foreground mb-6 max-w-[48ch]">
             A Caramelo Tech é um cantinho acolhedor da internet onde amigos se juntam para aprender,
             construir e compartilhar conhecimento.
           </p>

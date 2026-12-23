@@ -33,13 +33,13 @@ const MemberCard = ({ member }: { member: Member }) => {
     <div className="h-full rounded-xl border border-border bg-card p-6 flex flex-col gap-4">
       <Avatar className="h-32 w-32 bg-muted">
         <AvatarImage src={resolveImagePath(member.photo)} alt={member.name} loading="lazy" />
-        <AvatarFallback className="bg-muted text-foreground text-lg font-semibold">
+        <AvatarFallback className="bg-muted text-foreground text-xl font-semibold">
           {initials}
         </AvatarFallback>
       </Avatar>
 
       <div className="flex-1 flex flex-col gap-2">
-        <h3 className="text-lg">
+        <h3>
           {member.name}
         </h3>
         <p className="text-muted-foreground">

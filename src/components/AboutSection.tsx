@@ -8,7 +8,7 @@ const AboutSection = () => {
       <div className="max-w-6xl 2xl:max-w-7xl mx-auto grid md:grid-cols-[2fr_3fr] gap-12 md:gap-16">
         <div>
           <h2 className="mb-4">Sem pedigree, com muita curiosidade</h2>
-          <p className="text-muted-foreground text-lg max-w-[40ch]">
+          <p className="text-muted-foreground text-xl max-w-[40ch]">
             Somos uma comunidade brasileira de tecnologia. A gente programa junto, deixa o código
             aberto e se diverte no caminho.
           </p>
@@ -16,8 +16,8 @@ const AboutSection = () => {
 
         <ul className="grid sm:grid-cols-2 gap-8">
           <li className="sm:col-span-2">
-            <h3 className="text-2xl md:text-3xl mb-2">{featured.title}</h3>
-            <p className="text-muted-foreground text-lg max-w-[50ch]">{featured.description}</p>
+            <h3 className="text-2xl mb-2">{featured.title}</h3>
+            <p className="text-muted-foreground text-xl max-w-[50ch]">{featured.description}</p>
           </li>
           {others.map((item) => (
             <li key={item.title} className="border-t border-border pt-6">

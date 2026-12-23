@@ -19,7 +19,12 @@ const icons: Record<string, LucideIcon> = {
 
 /** "Ativo" é o esperado; a plaquinha só aparece quando há algo a avisar. */
 const StatusBadge = ({ status }: { status?: string }) =>
-  status && status !== "active" ? <Plaquinha>{statusLabels[status] ?? status}</Plaquinha> : null;
+  status && status !== "active" ? (
+    <Plaquinha>
+      <span aria-hidden="true" className="h-2 w-2 rounded-full border border-secondary" />
+      {statusLabels[status] ?? status}
+    </Plaquinha>
+  ) : null;
 
 const ProjectLinks = ({ project, demoLabel }: { project: Project; demoLabel: string }) => (
   <div className="flex flex-wrap gap-2">
@@ -55,7 +60,7 @@ export const ProjectCard = ({ project }: { project: Project }) => {
   return (
     <li className="rounded-xl border border-border bg-card p-6 flex flex-col gap-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h4 className="flex items-center gap-2 text-lg">
+        <h4 className="flex items-center gap-2">
           {Icon && <Icon aria-hidden="true" className="h-5 w-5" />}
           {project.name}
         </h4>
@@ -78,7 +83,7 @@ export const ProjectCard = ({ project }: { project: Project }) => {
 export const LabRow = ({ project }: { project: Project }) => (
   <li className="grid lg:grid-cols-[11rem_1fr_auto] gap-x-8 gap-y-3 py-6 border-t border-border">
     <div className="flex flex-wrap lg:flex-col items-center lg:items-start gap-2">
-      <h4 className="text-lg">{project.name}</h4>
+      <h4>{project.name}</h4>
       <StatusBadge status={project.status} />
     </div>
 

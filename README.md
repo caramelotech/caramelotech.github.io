@@ -1,26 +1,19 @@
-# Caramelo Tech - Site Oficial
+# Site da Caramelo Tech
 
-Site da comunidade [Caramelo Tech](https://github.com/caramelotech): uma comunidade brasileira de tecnologia baseada em Fortaleza, Ceará, aberta ao mundo.
+Página da [Caramelo Tech](https://github.com/caramelotech), comunidade open source de Fortaleza. Mostra quem a gente é, os projetos, os labs e como participar.
 
-## Stack
+Veja no ar: https://caramelotech.com.br
 
-- **React 18** + **TypeScript**
-- **Vite** (bundler, dev server na porta 8080)
-- **Tailwind CSS** + **shadcn/ui** + **Radix UI**
-- **React Router DOM** (roteamento)
-- **TanStack React Query** (data fetching)
-- **React Hook Form** + **Zod** (formulários e validação)
-- **Vitest** + **Testing Library** (testes unitários)
-- **Playwright** (testes e2e)
+Feito com React 18, TypeScript, Vite, Tailwind CSS e shadcn/ui. Os testes usam Vitest e Testing Library.
 
-## Rodando localmente
+## Como rodar
 
 ```bash
 npm install
 npm run dev       # servidor em http://localhost:8080
 ```
 
-## Scripts disponíveis
+## Comandos
 
 | Comando              | Descrição                    |
 | -------------------- | ---------------------------- |
@@ -43,17 +36,15 @@ src/
   types/            # Schemas e tipos TypeScript
 ```
 
-## Contribuindo
+Todo push na `main` publica o site no GitHub Pages.
 
-1. Fork o repositório
-2. Crie uma branch (`git checkout -b feature/minha-feature`)
-3. Commit suas mudanças seguindo o padrão [Conventional Commits](https://www.conventionalcommits.org/)
-4. Abra um Pull Request
+## Como contribuir
 
-Dê uma estrela nos repos que curtir, abra issues com bugs ou sugestões, e compartilhe ideias - nenhuma contribuição é pequena demais!
+Para entrar na lista de membros, siga o [passo a passo deste repositório](.github/CONTRIBUTING.md). Os projetos ficam em `src/data/projects.json`.
+
+Para outras mudanças, o [guia de contribuição](https://github.com/caramelotech/.github/blob/main/.github/CONTRIBUTING.md) mostra o caminho do fork ao pull request. Antes de abrir o seu, rode `npm run lint` e `npm run test`.
 
 ## Links
 
-- Site: [caramelotech.com.br](https://caramelotech.com.br)
-- GitHub: [github.com/caramelotech](https://github.com/caramelotech)
-- Instagram: [@caramelo_tech](https://www.instagram.com/caramelo_tech)
+- [GitHub](https://github.com/caramelotech)
+- [Instagram](https://www.instagram.com/caramelo_tech)

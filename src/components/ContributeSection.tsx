@@ -1,4 +1,5 @@
 import { ArrowUpRight } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import { contributeWays } from "@/data/contribute";
 
 const [featured, ...others] = contributeWays;
@@ -19,24 +20,18 @@ const ContributeSection = () => {
       </p>
 
       <ul className="grid md:grid-cols-2 gap-4">
-        <li className="md:row-span-3">
-          <a
-            href={featured.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group h-full flex flex-col justify-between gap-12 rounded-xl bg-primary p-6 md:p-8 text-primary-foreground transition-colors hover:bg-primary-hover"
-          >
-            <span className="flex items-start justify-between">
-              <featured.Icon aria-hidden="true" className="h-16 w-16" />
-              <Arrow />
-            </span>
-            <span>
-              <span className="block mb-2 font-bold text-2xl">
-                {featured.title}
-              </span>
-              <span className="block text-xl max-w-[40ch]">{featured.description}</span>
-            </span>
-          </a>
+        <li className="md:row-span-3 flex flex-col items-start justify-between gap-8 rounded-xl bg-card p-6 md:p-8">
+          <featured.Icon aria-hidden="true" className="h-16 w-16 text-secondary" />
+          <div>
+            <h3 className="mb-2 text-2xl">{featured.title}</h3>
+            <p className="mb-6 text-xl text-muted-foreground max-w-[40ch]">{featured.description}</p>
+            <Button asChild size="lg" className="text-base">
+              <a href={featured.href} target="_blank" rel="noopener noreferrer">
+                Ler o guia
+                <ArrowUpRight aria-hidden="true" />
+              </a>
+            </Button>
+          </div>
         </li>
 
         {others.map(({ Icon, title, description, href }) => (
@@ -45,13 +40,13 @@ const ContributeSection = () => {
               href={href}
               target="_blank"
               rel="noopener noreferrer"
-              className="group h-full flex items-start gap-4 rounded-xl border border-border bg-card p-6 transition-colors hover:bg-accent hover:border-secondary"
+              className="group h-full flex items-start gap-4 rounded-xl bg-card p-6 transition-colors hover:bg-accent"
             >
               <Icon aria-hidden="true" className="h-5 w-5 mt-1 shrink-0 text-secondary" />
-              <span className="flex-1">
-                <span className="block mb-1 font-bold text-xl">{title}</span>
-                <span className="block text-muted-foreground">{description}</span>
-              </span>
+              <div className="flex-1">
+                <h3 className="mb-1">{title}</h3>
+                <p className="text-muted-foreground">{description}</p>
+              </div>
               <Arrow />
             </a>
           </li>

@@ -1,7 +1,7 @@
 import { ArrowUpRight } from "lucide-react";
-import { ways } from "@/data/contribute";
+import { contributeWays } from "@/data/contribute";
 
-const [featured, ...others] = ways;
+const [featured, ...others] = contributeWays;
 
 const Arrow = () => (
   <ArrowUpRight
@@ -13,7 +13,7 @@ const Arrow = () => (
 const ContributeSection = () => {
   return (
     <div className="max-w-6xl 2xl:max-w-7xl mx-auto">
-      <h2 className="mb-4">Como dar uma patinha</h2>
+      <h2 id="contribute-title" className="mb-4">Como dar uma patinha</h2>
       <p className="text-muted-foreground text-xl mb-12 max-w-[60ch]">
         Escolha o seu jeito de ajudar. Nenhuma contribuição é pequena demais.
       </p>

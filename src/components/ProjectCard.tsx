@@ -1,7 +1,7 @@
 import { CalendarCheck, Dumbbell, ExternalLink, Gamepad2, Github, Globe } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import Plaquinha from "@/components/Plaquinha";
+import CollarTag from "@/components/CollarTag";
 import Tag from "@/components/Tag";
 import type { Project } from "@/types/project";
 
@@ -17,13 +17,13 @@ const icons: Record<string, LucideIcon> = {
   "caramelotech-site": Globe,
 };
 
-/** "Ativo" é o esperado; a plaquinha só aparece quando há algo a avisar. */
+/** Active is the expected status, so the tag only shows up when there is something to flag. */
 const StatusBadge = ({ status }: { status?: string }) =>
   status && status !== "active" ? (
-    <Plaquinha>
+    <CollarTag>
       <span aria-hidden="true" className="h-2 w-2 rounded-full border border-secondary" />
       {statusLabels[status] ?? status}
-    </Plaquinha>
+    </CollarTag>
   ) : null;
 
 const ProjectLinks = ({ project, demoLabel }: { project: Project; demoLabel: string }) => (
@@ -58,7 +58,7 @@ const ProjectLinks = ({ project, demoLabel }: { project: Project; demoLabel: str
 export const ProjectCard = ({ project }: { project: Project }) => {
   const Icon = icons[project.id];
   return (
-    <li className="rounded-xl border border-border bg-card p-6 flex flex-col gap-4">
+    <li id={`project-${project.id}`} className="rounded-xl border border-border bg-card p-6 flex flex-col gap-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h4 className="flex items-center gap-2">
           {Icon && <Icon aria-hidden="true" className="h-5 w-5" />}
@@ -81,7 +81,7 @@ export const ProjectCard = ({ project }: { project: Project }) => {
 };
 
 export const LabRow = ({ project }: { project: Project }) => (
-  <li className="grid lg:grid-cols-[11rem_1fr_auto] gap-x-8 gap-y-3 py-6 border-t border-border">
+  <li id={`project-${project.id}`} className="grid lg:grid-cols-[11rem_1fr_auto] gap-x-8 gap-y-3 py-6 border-t border-border">
     <div className="flex flex-wrap lg:flex-col items-center lg:items-start gap-2">
       <h4>{project.name}</h4>
       <StatusBadge status={project.status} />

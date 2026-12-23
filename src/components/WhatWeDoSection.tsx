@@ -1,5 +1,5 @@
 import Tag from "@/components/Tag";
-import { activities, people, techs } from "@/data/whatWeDo";
+import { activities, languages, roles } from "@/data/whatWeDo";
 
 const TagGroup = ({ title, items }: { title: string; items: string[] }) => (
   <div>
@@ -33,8 +33,8 @@ const WhatWeDoSection = () => {
         </div>
 
         <div className="space-y-8">
-          <TagGroup title="Uma boa mistura, como todo vira-lata" items={people} />
-          <TagGroup title="Linguagens que a gente fala" items={techs} />
+          <TagGroup title="Uma boa mistura, como todo vira-lata" items={roles} />
+          <TagGroup title="Linguagens que a gente fala" items={languages} />
         </div>
       </div>
     </div>

@@ -1,14 +1,14 @@
 import carameloMascot from "@/assets/caramelo-mascot.png";
 import { MapPin } from "lucide-react";
-import Plaquinha from "@/components/Plaquinha";
+import CollarTag from "@/components/CollarTag";
 import SocialButtons from "@/components/SocialButtons";
 
 const HeroSection = () => {
   return (
-    <section className="min-h-svh flex items-center px-4 pt-20 pb-8">
+    <section id="hero" aria-labelledby="hero-title" className="min-h-svh flex items-center px-4 pt-20 pb-8">
       <div className="w-full max-w-6xl 2xl:max-w-7xl mx-auto grid sm:grid-cols-[3fr_2fr] items-center gap-6 md:gap-12">
         <div className="order-last sm:order-first">
-          <h1 className="mb-4 md:mb-6">
+          <h1 id="hero-title" className="mb-4 md:mb-6">
             Aqui se aprende tecnologia em matilha
           </h1>
 
@@ -18,18 +18,19 @@ const HeroSection = () => {
           </p>
 
           <p className="flex flex-wrap items-center gap-x-3 gap-y-2 mb-8">
-            <Plaquinha className="py-1 pl-2.5 pr-3 text-sm">
+            <CollarTag className="py-1 pl-2.5 pr-3 text-sm">
               <MapPin aria-hidden="true" className="h-4 w-4" />
               Fortaleza, Ceará
-            </Plaquinha>
+            </CollarTag>
             abertos ao mundo
           </p>
 
           <SocialButtons />
         </div>
 
-        {/* O tamanho acompanha a altura da tela, para o hero caber inteiro nela */}
+        {/* Sized by the viewport height so the whole hero fits on screen */}
         <img
+          id="hero-mascot"
           src={carameloMascot}
           alt="Mascote da Caramelo Tech: um vira-lata caramelo sorrindo, com fones de ouvido"
           width={832}

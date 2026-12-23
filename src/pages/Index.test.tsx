@@ -12,10 +12,10 @@ class FakeObserver {
 vi.stubGlobal("IntersectionObserver", FakeObserver);
 vi.stubGlobal("ResizeObserver", FakeObserver);
 
-// O localStorage nativo do Node 25+ é undefined e encobre o do jsdom.
+// Node 25+ has a native localStorage that is undefined and shadows the jsdom one.
 vi.stubGlobal("localStorage", { getItem: () => null, setItem: () => {} });
 
-test("toda âncora do menu e da página 404 aponta para uma seção que existe", () => {
+test("every menu and 404 page anchor points to an existing section", () => {
   vi.spyOn(console, "warn").mockImplementation(() => {});
   const { container } = render(
     <MemoryRouter>
@@ -28,16 +28,28 @@ test("toda âncora do menu e da página 404 aponta para uma seção que existe",
     .map((a) => a.getAttribute("href")!.split("#")[1])
     .filter(Boolean);
 
-  expect(ids).toContain("projetos");
+  expect(ids).toContain("projects");
   ids.forEach((id) => expect(container.querySelector(`#${id}`), id).not.toBeNull());
 });
 
-test("abrir a página com uma âncora na URL rola até a seção", () => {
+test("opening the page with a URL hash scrolls to the section", () => {
   const scrollIntoView = vi.fn();
   Element.prototype.scrollIntoView = scrollIntoView;
-  window.location.hash = "#projetos";
+  window.location.hash = "#projects";
 
   const { container } = render(<Index />);
 
-  expect(scrollIntoView.mock.contexts[0]).toBe(container.querySelector("#projetos"));
+  expect(scrollIntoView.mock.contexts[0]).toBe(container.querySelector("#projects"));
+});
+
+test("every section has an id, a title that exists, and no id is repeated", () => {
+  const { container } = render(<Index />);
+
+  container.querySelectorAll("section").forEach((section) => {
+    expect(section.id).not.toBe("");
+    expect(container.querySelector(`#${section.getAttribute("aria-labelledby")}`), section.id).not.toBeNull();
+  });
+
+  const ids = [...container.querySelectorAll("[id]")].map((element) => element.id);
+  expect(ids).toEqual([...new Set(ids)]);
 });

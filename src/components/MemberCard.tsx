@@ -25,7 +25,7 @@ const SocialLink = ({ href, icon, label }: SocialLinkProps) => (
 const MemberCard = ({ member }: { member: Member }) => {
   const initials = member.name
     .split(" ")
-    .map((n) => n[0])
+    .map((word) => word[0])
     .join("")
     .slice(0, 2);
 

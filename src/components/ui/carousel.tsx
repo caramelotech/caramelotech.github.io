@@ -69,7 +69,7 @@ const Carousel = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivEl
 
     const handleKeyDown = React.useCallback(
       (event: React.KeyboardEvent<HTMLDivElement>) => {
-        // Com foco num link do slide, a seta tiraria o elemento focado da tela.
+        // With focus on a link inside a slide, the arrow key would move the focused element off screen.
         if ((event.target as HTMLElement).closest("a")) return;
         if (event.key === "ArrowLeft") {
           event.preventDefault();

@@ -6,11 +6,11 @@ const NotFound = () => {
   const location = useLocation();
 
   useEffect(() => {
-    console.warn("404: rota não encontrada:", location.pathname);
+    console.warn("404: route not found:", location.pathname);
   }, [location.pathname]);
 
   return (
-    <main className="flex min-h-screen items-center justify-center px-4 bg-background">
+    <main id="not-found" className="flex min-h-screen items-center justify-center px-4 bg-background">
       <div className="text-center">
         <img src={carameloMascot} alt="" width={832} height={832} className="w-32 h-auto mx-auto mb-6" />
         <h1 className="mb-4">Esta página fugiu de casa</h1>
@@ -19,10 +19,10 @@ const NotFound = () => {
           <a href="/" className="inline-block py-1 text-link underline hover:no-underline">
             Voltar para o início
           </a>
-          <a href="/#sobre" className="inline-block py-1 text-link underline hover:no-underline">
+          <a href="/#about" className="inline-block py-1 text-link underline hover:no-underline">
             Sobre a comunidade
           </a>
-          <a href="/#projetos" className="inline-block py-1 text-link underline hover:no-underline">
+          <a href="/#projects" className="inline-block py-1 text-link underline hover:no-underline">
             Ver projetos
           </a>
         </div>

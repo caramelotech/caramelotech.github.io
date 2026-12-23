@@ -21,7 +21,7 @@ class ErrorBoundary extends Component<Props, State> {
   render() {
     if (this.state.hasError) {
       return (
-        <div className="flex min-h-screen items-center justify-center px-4 bg-background">
+        <main id="error-page" className="flex min-h-screen items-center justify-center px-4 bg-background">
           <div className="text-center">
             <h1 className="mb-4">Algo deu errado</h1>
             <p className="mb-4 text-xl text-muted-foreground">
@@ -31,7 +31,7 @@ class ErrorBoundary extends Component<Props, State> {
               Voltar para o início
             </a>
           </div>
-        </div>
+        </main>
       );
     }
     return this.props.children;

@@ -3,7 +3,7 @@ export interface Highlight {
   description: string;
 }
 
-/** O primeiro item aparece em destaque. */
+/** The first item is featured. */
 export const highlights: Highlight[] = [
   {
     title: "Todo mundo é bem-vindo",

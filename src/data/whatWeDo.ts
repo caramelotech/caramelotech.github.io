@@ -15,6 +15,6 @@ export const activities: Activity[] = [
   { Icon: PartyPopper, text: "Se divertir e fazer amigos" },
 ];
 
-export const people: string[] = ["QA", "Backend", "Frontend", "Fullstack", "Designers", "DS"];
+export const roles: string[] = ["QA", "Backend", "Frontend", "Fullstack", "Designers", "Analista de Dados", "Cientista de Dados", "Product Manager"];
 
-export const techs: string[] = ["JavaScript", "Java", "Clojure", "PHP", "TypeScript", "Python"];
+export const languages: string[] = ["JavaScript", "Java", "Clojure", "PHP", "TypeScript", "Python", "Rust", "Go", "C++", "Kotlin", "Scala"];

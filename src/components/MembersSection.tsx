@@ -13,7 +13,7 @@ import membersData from "@/data/members.json";
 import { cn } from "@/lib/utils";
 import { MemberSchema } from "@/types/member";
 
-// Ordem sorteada a cada visita, para ninguém ficar sempre no fim da fila.
+// Shuffled on every visit so nobody is always at the end of the line.
 const members = z
   .array(MemberSchema)
   .parse(membersData)
@@ -41,13 +41,14 @@ const MembersSection = () => {
   return (
     <div>
       <a
-        href="#contribuir"
+        href="#contribute"
         className="sr-only focus:not-sr-only focus:inline-block focus:mb-4 text-link underline"
       >
         Pular lista de membros
       </a>
 
       <Carousel
+        id="members-carousel"
         aria-label="Membros da comunidade"
         setApi={setApi}
         opts={{
@@ -69,7 +70,7 @@ const MembersSection = () => {
           ))}
         </CarouselContent>
 
-        {/* invisible em vez de remover: a altura não muda quando o carrossel inicia */}
+        {/* invisible instead of removed: the height stays the same when the carousel starts */}
         <div className={cn("mt-6 flex items-center gap-3", page.total === 1 && "invisible")}>
           <CarouselPrevious className={arrowClass} />
           <CarouselNext className={arrowClass} />

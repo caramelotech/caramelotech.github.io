@@ -8,8 +8,8 @@ export interface ContributeWay {
   href: string;
 }
 
-/** O primeiro item aparece em destaque. */
-export const ways: ContributeWay[] = [
+/** The first item is featured. */
+export const contributeWays: ContributeWay[] = [
   {
     Icon: GitPullRequest,
     title: "Envie um pull request",

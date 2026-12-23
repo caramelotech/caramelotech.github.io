@@ -16,7 +16,7 @@ const SocialLink = ({ href, icon, label }: SocialLinkProps) => (
     target="_blank"
     rel="noopener noreferrer"
     aria-label={label}
-    className="p-2.5 rounded-md text-muted-foreground hover:text-foreground hover:bg-accent transition-colors"
+    className="p-3 rounded-md text-muted-foreground hover:text-foreground hover:bg-accent transition-colors"
   >
     {icon}
   </a>
@@ -30,9 +30,9 @@ const MemberCard = ({ member }: { member: Member }) => {
     .slice(0, 2);
 
   return (
-    <div className="h-full rounded-xl border border-border bg-card p-6 flex flex-col gap-4">
+    <div className="h-full rounded-xl bg-card p-6 flex flex-col gap-4">
       <Avatar className="h-32 w-32 bg-muted">
-        <AvatarImage src={resolveImagePath(member.photo)} alt={member.name} loading="lazy" />
+        <AvatarImage src={resolveImagePath(member.photo)} alt={member.name} />
         <AvatarFallback className="bg-muted text-foreground text-xl font-semibold">
           {initials}
         </AvatarFallback>
@@ -53,7 +53,7 @@ const MemberCard = ({ member }: { member: Member }) => {
         </div>
       </div>
 
-      <div className="flex -ml-2.5 -mb-2.5">
+      <div className="flex -ml-3 -mb-3">
         {member.website && (
           <SocialLink
             href={member.website}

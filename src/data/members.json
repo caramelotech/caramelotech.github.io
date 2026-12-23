@@ -20,7 +20,7 @@
   {
     "name": "Joice Nunes",
     "description": "Dev fullstack em crise. Apaixonada por bichinhos, arte e comida boa.",
-    "tags": ["Frontend", "Typescript", "C#", "Surtos"],
+    "tags": ["Frontend", "TypeScript", "C#", "Surtos"],
     "photo": "/members/digdjoi.png",
     "linkedin": "https://www.linkedin.com/in/joicenunes",
     "github": "https://github.com/joicenunes"
@@ -29,7 +29,7 @@
     "name": "Lucas Gomes",
     "description": "QA → dev, movido por automação, café e aprendizado constante. ☕🚀",
     "tags": ["QA/QC", "Cypress", "TypeScript"],
-    "photo": "https://api.dicebear.com/9.x/adventurer/svg?seed=Chase",
+    "photo": "/members/lucas-gomes.svg",
     "linkedin": "https://www.linkedin.com/in/lucasgdo",
     "github": "https://github.com/lucasgdo"
   },
@@ -52,7 +52,7 @@
   {
     "name": "Natanael Ferreira",
     "description": "Ilustrador e aventureiro do código. Apaixonado por criar arte e software que encantam.",
-    "tags": ["Ilustrador", "Javascript", "Java"],
+    "tags": ["Ilustrador", "JavaScript", "Java"],
     "photo": "/members/nate.png",
     "linkedin": "https://www.linkedin.com/in/natanael-ferreira-soares-46966a173",
     "instagram": "https://www.instagram.com/ukiyeol",

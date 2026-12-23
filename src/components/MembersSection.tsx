@@ -1,17 +1,11 @@
-import { useEffect, useState } from "react";
-import {
-  Carousel,
-  CarouselContent,
-  CarouselItem,
-  CarouselNext,
-  CarouselPrevious,
-  type CarouselApi,
-} from "@/components/ui/carousel";
+import { useState } from "react";
+import { Avatar, AvatarImage } from "@/components/ui/avatar";
 import MemberCard from "@/components/MemberCard";
 import { z } from "zod";
 import membersData from "@/data/members.json";
 import { cn } from "@/lib/utils";
 import { MemberSchema } from "@/types/member";
+import { resolveImagePath } from "@/utils/path";
 
 // Shuffled on every visit so nobody is always at the end of the line.
 const members = z
@@ -21,65 +15,66 @@ const members = z
   .sort((a, b) => a.order - b.order)
   .map(({ member }) => member);
 
-const arrowClass = "static translate-y-0 h-11 w-11";
-
 const MembersSection = () => {
-  const [api, setApi] = useState<CarouselApi>();
-  const [page, setPage] = useState({ current: 1, total: 1 });
-
-  useEffect(() => {
-    if (!api) return;
-    const update = () =>
-      setPage({ current: api.selectedScrollSnap() + 1, total: api.scrollSnapList().length });
-    update();
-    api.on("select", update).on("reInit", update);
-    return () => {
-      api.off("select", update).off("reInit", update);
-    };
-  }, [api]);
+  const [selected, setSelected] = useState(members[0]);
 
   return (
     <div>
       <a
-        href="#contribute"
+        href="#projects"
         className="sr-only focus:not-sr-only focus:inline-block focus:mb-4 text-link underline"
       >
         Pular lista de membros
       </a>
 
-      <Carousel
-        id="members-carousel"
-        aria-label="Membros da comunidade"
-        setApi={setApi}
-        opts={{
-          align: "start",
-          loop: true,
-          slidesToScroll: "auto",
-          breakpoints: { "(prefers-reduced-motion: reduce)": { duration: 0 } },
-        }}
-      >
-        <CarouselContent>
+      <div className="grid lg:grid-cols-2 gap-8 lg:gap-12">
+        <ul id="members-faces" className="grid grid-cols-5 content-start gap-y-4 lg:gap-y-8">
+          {members.map((member) => {
+            const isSelected = member === selected;
+            return (
+              <li key={member.name}>
+                <button
+                  type="button"
+                  aria-label={member.name}
+                  aria-pressed={isSelected}
+                  aria-controls="members-cards"
+                  onClick={() => setSelected(member)}
+                  className={cn(
+                    "w-full flex flex-col items-center gap-2 rounded-md py-1 text-sm transition-colors hover:text-foreground",
+                    isSelected ? "text-foreground" : "text-muted-foreground",
+                  )}
+                >
+                  <Avatar
+                    className={cn(
+                      "h-14 w-14 sm:h-20 sm:w-20 bg-muted ring-2 ring-offset-2 ring-offset-background transition-shadow",
+                      isSelected ? "ring-secondary" : "ring-transparent",
+                    )}
+                  >
+                    <AvatarImage src={resolveImagePath(member.photo)} alt="" />
+                  </Avatar>
+                  {member.name.split(" ")[0]}
+                </button>
+              </li>
+            );
+          })}
+        </ul>
+
+        {/* All cards share one grid cell, so the tallest sets the height and the page never jumps. */}
+        <div id="members-cards" className="grid">
           {members.map((member) => (
-            <CarouselItem
+            <div
               key={member.name}
-              aria-label={member.name}
-              className="basis-[85%] sm:basis-1/2 lg:basis-1/3"
+              className={cn("[grid-area:1/1]", member !== selected && "invisible")}
             >
               <MemberCard member={member} />
-            </CarouselItem>
+            </div>
           ))}
-        </CarouselContent>
-
-        {/* invisible instead of removed: the height stays the same when the carousel starts */}
-        <div className={cn("mt-6 flex items-center gap-3", page.total === 1 && "invisible")}>
-          <CarouselPrevious className={arrowClass} />
-          <CarouselNext className={arrowClass} />
-          <p aria-live="polite" aria-atomic="true" className="text-muted-foreground tabular-nums">
-            <span className="sr-only">Página </span>
-            {page.current} de {page.total}
-          </p>
         </div>
-      </Carousel>
+      </div>
+
+      <p aria-live="polite" className="sr-only">
+        {selected.name}: {selected.description}
+      </p>
 
       <p className="mt-8 text-muted-foreground">
         Já faz parte e não está aqui?{" "}

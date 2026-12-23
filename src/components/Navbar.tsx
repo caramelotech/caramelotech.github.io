@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Menu, X } from "lucide-react";
 import logoDark from "@/assets/logo-dark.svg";
 import logoLight from "@/assets/logo-light.svg";
@@ -8,6 +8,26 @@ import { navLinks } from "@/data/navigation";
 const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("");
+  const headerRef = useRef<HTMLElement>(null);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    if (!isMenuOpen) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      setIsMenuOpen(false);
+      menuButtonRef.current?.focus();
+    };
+    const onPointerDown = (event: PointerEvent) => {
+      if (!headerRef.current?.contains(event.target as Node)) setIsMenuOpen(false);
+    };
+    document.addEventListener("keydown", onKeyDown);
+    document.addEventListener("pointerdown", onPointerDown);
+    return () => {
+      document.removeEventListener("keydown", onKeyDown);
+      document.removeEventListener("pointerdown", onPointerDown);
+    };
+  }, [isMenuOpen]);
 
   useEffect(() => {
     const observers: IntersectionObserver[] = [];
@@ -34,9 +54,15 @@ const Navbar = () => {
   }, []);
 
   return (
-    <header id="navbar" className="fixed top-0 left-0 right-0 z-50 px-4 bg-background border-b border-border">
-      <div className="max-w-6xl 2xl:max-w-7xl mx-auto h-16 flex items-center justify-between">
-        <a href="#" className="shrink-0">
+    <header ref={headerRef} id="navbar" className="fixed top-0 left-0 right-0 z-50 px-4 bg-background border-b border-border">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-2 focus:z-10 focus:rounded-md focus:bg-background focus:px-4 focus:py-3 text-link underline"
+      >
+        Pular para o conteúdo
+      </a>
+      <div className="max-w-6xl 2xl:max-w-7xl mx-auto h-16 flex items-center gap-2 md:gap-6">
+        <a href="#" className="shrink-0 mr-auto py-2">
           <img src={logoDark} alt="Caramelo Tech" width={173} height={28} className="[.light_&]:hidden" />
           <img src={logoLight} alt="Caramelo Tech" width={173} height={28} className="hidden [.light_&]:block" />
         </a>
@@ -50,7 +76,7 @@ const Navbar = () => {
                 key={link.href}
                 href={link.href}
                 aria-current={isActive ? "true" : undefined}
-                className={`py-2 text-sm underline-offset-8 decoration-2 transition-colors ${
+                className={`py-3 text-sm underline-offset-8 decoration-2 transition-colors ${
                   isActive ? "text-link underline" : "text-muted-foreground hover:text-foreground"
                 }`}
               >
@@ -58,23 +84,21 @@ const Navbar = () => {
               </a>
             );
           })}
-          <ThemeToggle id="desktop-theme-toggle" />
         </nav>
 
-        {/* Mobile toggle */}
-        <div className="flex md:hidden items-center gap-2">
-          <ThemeToggle id="mobile-theme-toggle" />
-          <button
-            id="menu-toggle"
-            className="p-2.5 -mr-2.5 text-foreground"
-            onClick={() => setIsMenuOpen(!isMenuOpen)}
-            aria-label={isMenuOpen ? "Fechar menu" : "Abrir menu"}
-            aria-expanded={isMenuOpen}
-            aria-controls="mobile-menu"
-          >
-            {isMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
-          </button>
-        </div>
+        <ThemeToggle />
+
+        <button
+          ref={menuButtonRef}
+          id="menu-toggle"
+          className="md:hidden p-2.5 -mr-2.5 text-foreground"
+          onClick={() => setIsMenuOpen(!isMenuOpen)}
+          aria-label={isMenuOpen ? "Fechar menu" : "Abrir menu"}
+          aria-expanded={isMenuOpen}
+          aria-controls="mobile-menu"
+        >
+          {isMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+        </button>
       </div>
 
       {/* Mobile menu */}

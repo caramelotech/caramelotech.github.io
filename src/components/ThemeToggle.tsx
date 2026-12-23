@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { Sun, Moon } from "lucide-react";
 
-const ThemeToggle = ({ id }: { id: string }) => {
+const ThemeToggle = () => {
   const [isLight, setIsLight] = useState(() => {
     if (typeof window !== "undefined") {
       return localStorage.getItem("theme") === "light";
@@ -22,10 +22,10 @@ const ThemeToggle = ({ id }: { id: string }) => {
 
   return (
     <button
-      id={id}
+      id="theme-toggle"
       onClick={() => setIsLight(!isLight)}
       className="p-3 rounded-md text-muted-foreground hover:text-foreground transition-colors"
-      aria-label="Alternar tema"
+      aria-label={isLight ? "Usar tema escuro" : "Usar tema claro"}
     >
       {isLight ? <Moon className="h-5 w-5" /> : <Sun className="h-5 w-5" />}
     </button>

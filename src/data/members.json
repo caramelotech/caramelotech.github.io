@@ -73,5 +73,12 @@
     "tags": ["Testes de Software", "Product Management", "Agile"],
     "photo": "/members/maria.svg",
     "linkedin": "https://www.linkedin.com/in/maria-moreira-braga"
+  },
+  {
+    "name": "Izabelle Derrihú",
+    "description": "Dev fullstack em crise. Apaixonada por bichinhos, movida a metal e monster.",
+    "tags": ["Desenvolvimento de produtos", "Arquitetura de software", "Agile"],
+    "photo": "/members/izabelle.svg",
+    "linkedin": "https://www.linkedin.com/in/izabelle-derrihu/"
   }
 ]

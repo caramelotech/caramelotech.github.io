@@ -1,9 +1,9 @@
 [
   {
     "name": "Daniele Araújo",
-    "description": "Entusiasta de IoT e open source, movida a café e bons doramas. ☕",
-    "tags": ["Backend", "Java", "Clojure", "Testes de Software"],
-    "photo": "/members/dannie.png",
+    "description": "Entusiasta de IoT e open source, movida a café e bons doramas. Idealizadora da Caramelo Tech.",
+    "tags": ["Backend", "Java", "Qualidade de Software", "AI Engineering"],
+    "photo": "/members/dannie.svg",
     "website": "https://felurye.com.br",
     "linkedin": "https://linkedin.com/in/felurye",
     "instagram": "https://instagram.com/felurye",
@@ -11,7 +11,7 @@
   },
   {
     "name": "Lucas Zacarias",
-    "description": "noHello, please! QA-focused, explorando melhorias de sistemas com Cypress e Maizena. Gamer e Coffeelover. ☕❤️",
+    "description": "noHello, please! QA-focused, explorando melhorias de sistemas com Cypress e Maizena. Gamer e Coffeelover. ☕",
     "tags": ["QA/QC", "Cypress", "Automação"],
     "photo": "/members/haiaiel.png",
     "linkedin": "https://www.linkedin.com/in/lucas-zacarias",
@@ -27,7 +27,7 @@
   },
   {
     "name": "Lucas Gomes",
-    "description": "QA → dev, movido por automação, café e aprendizado constante. ☕🚀",
+    "description": "QA → dev, movido por automação, café e aprendizado constante. 🚀",
     "tags": ["QA/QC", "Cypress", "TypeScript"],
     "photo": "/members/lucas-gomes.svg",
     "linkedin": "https://www.linkedin.com/in/lucasgdo",
@@ -79,6 +79,34 @@
     "description": "Dev fullstack em crise. Apaixonada por bichinhos, movida a metal e monster.",
     "tags": ["Desenvolvimento de produtos", "Arquitetura de software", "Agile"],
     "photo": "/members/izabelle.png",
-    "linkedin": "https://www.linkedin.com/in/izabelle-derrihu/"
+    "linkedin": "https://www.linkedin.com/in/izabelle-derrihu/",
+    "github": "https://github.com/derrihuizabelle"
+  },
+  {
+    "name": "André Lucas",
+    "description": "Engenheiro de Software Sênior no Mercado Livre, entre backend e frontend desde 2017. Criou a aegis4j, biblioteca Java/Kotlin para agentes de IA.",
+    "tags": ["Java", "Kotlin", "Spring Boot", "React", "IA"],
+    "photo": "/members/andre.svg",
+    "linkedin": "https://www.linkedin.com/in/andrelucasrs/",
+    "github": "https://github.com/AndreLucasrs",
+    "website": "https://andrelucasrs.github.io/"
+  },
+  {
+    "name": "Isaac Silva",
+    "description": "Engenharia e arquitetura de software, com foco em sistemas distribuídos, escaláveis e fáceis de observar. Simplicidade escala melhor do que esperteza.",
+    "tags": ["Backend", "Go", "Arquitetura de software", "Sistemas distribuídos"],
+    "photo": "/members/isaac.svg",
+    "linkedin": "https://www.linkedin.com/in/isaac-dsc-b28600175/",
+    "github": "https://github.com/IsaacDSC"
+  },
+  {
+    "name": "Emily Sombra",
+    "description": "Engenheira de Software no QuintoAndar. Cientista da computação pela UECE, trabalha com backend, APIs e microsserviços.",
+    "tags": ["Backend", "Python", "Clojure", "Microsserviços", "Kafka"],
+    "photo": "/members/emily.svg",
+    "linkedin": "https://www.linkedin.com/in/emily-sombra",
+    "github": "https://github.com/emilysombra",
+    "instagram": "https://www.instagram.com/sombradev/",
+    "website": "https://linktr.ee/emmevsombra"
   }
 ]

@@ -60,6 +60,18 @@
     "image": { "dark": "/projects/chapadinhos.webp", "light": "/projects/chapadinhos-light.webp" }
   },
   {
+    "id": "desktchi",
+    "name": "Desktchi",
+    "description": "Um pet que mora na sua tela. Ele nasce de um ovo, pede pausas e avisa das reuniões.",
+    "tags": ["Tauri", "JavaScript", "Rust"],
+    "github": "https://github.com/caramelotech/desktchi",
+    "demo": "https://caramelotech.com.br/desktchi/",
+    "status": "wip",
+    "category": "project",
+    "contributors": ["Izabelle Derrihú", "Daniele Araújo"],
+    "image": { "dark": "/projects/desktchi.webp", "light": "/projects/desktchi-light.webp" }
+  },
+  {
     "id": "caramelotech-site",
     "name": "Caramelo Tech Site",
     "description": "O site que você está vendo. Um bom lugar para a primeira contribuição.",

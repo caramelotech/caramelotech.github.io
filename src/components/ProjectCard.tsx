@@ -1,4 +1,4 @@
-import { CalendarCheck, Dumbbell, ExternalLink, Flag, Gamepad2, Github, Globe, Languages } from "lucide-react";
+import { CalendarCheck, Dumbbell, Egg, ExternalLink, Flag, Gamepad2, Github, Globe, Languages } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import CollarTag from "@/components/CollarTag";
@@ -20,6 +20,7 @@ const icons: Record<string, LucideIcon> = {
   "snake-battle": Gamepad2,
   migles: CalendarCheck,
   chapadinhos: Dumbbell,
+  desktchi: Egg,
   "caramelotech-site": Globe,
 };
 

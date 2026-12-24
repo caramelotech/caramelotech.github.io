@@ -11,8 +11,8 @@ const HeroSection = () => {
           </h1>
 
           <p className="text-xl text-muted-foreground mb-8 max-w-[48ch]">
-            Somos uma comunidade open source de Fortaleza. A gente constrói jogos, apps e materiais
-            de estudo no GitHub, e você pode contribuir com qualquer um deles.
+            Somos uma comunidade open source de Fortaleza, sem fins lucrativos. A gente constrói jogos,
+            apps e materiais de estudo no GitHub, e você pode contribuir com qualquer um deles.
           </p>
 
           <div className="flex flex-wrap gap-3">

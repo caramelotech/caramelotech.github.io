@@ -23,7 +23,7 @@ O site funcionou quando a pessoa sai sabendo quem é a Caramelo Tech, o que ela 
 
 ## Positioning
 
-A comunidade aprende construindo projetos em conjunto. Cada contribuição fica pública no GitHub, com o nome de quem fez.
+Propósito: crescer em tecnologia construindo projetos de verdade, em conjunto. Pessoas experientes constroem ao lado de quem está começando e orientam no caminho. A comunidade não tem fins lucrativos. Cada contribuição fica pública no GitHub, com o nome de quem fez.
 
 ## Operating Context
 

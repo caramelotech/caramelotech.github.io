@@ -7,7 +7,7 @@
     "github": "https://github.com/caramelotech/flaguinho",
     "status": "active",
     "category": "project",
-    "contributors": ["Daniele Araújo"],
+    "contributors": ["Daniele Araújo", "Isaac Silva"],
     "demo": "https://caramelotech.com.br/flaguinho/",
     "image": { "dark": "/projects/flaguinho.webp", "light": "/projects/flaguinho-light.webp" }
   },
@@ -32,7 +32,7 @@
     "demo": "https://caramelotech.com.br/snake-battle",
     "status": "wip",
     "category": "project",
-    "contributors": ["Daniele Araújo", "Natanael Ferreira"],
+    "contributors": ["Daniele Araújo", "Natanael Ferreira", "Samantha Kellen", "Vitor Gonçalves"],
     "image": { "dark": "/projects/snake-battle.webp", "light": "/projects/snake-battle-light.webp" }
   },
   {

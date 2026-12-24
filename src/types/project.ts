@@ -5,7 +5,7 @@ export const ProjectSchema = z.object({
   name: z.string(),
   description: z.string(),
   tags: z.array(z.string()).default([]),
-  image: z.string().optional(),
+  image: z.object({ dark: z.string(), light: z.string() }).optional(),
   contributors: z.array(z.string()).default([]),
   startHere: z.boolean().default(false),
   github: z.string(),

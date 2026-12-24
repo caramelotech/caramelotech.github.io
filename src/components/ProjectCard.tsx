@@ -3,6 +3,7 @@ import type { LucideIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import CollarTag from "@/components/CollarTag";
 import Tag from "@/components/Tag";
+import { cn } from "@/lib/utils";
 import type { Project } from "@/types/project";
 import { resolveImagePath } from "@/utils/path";
 
@@ -31,19 +32,27 @@ const StatusBadge = ({ status }: { status?: string }) =>
     </CollarTag>
   ) : null;
 
+/** Lazy loading also keeps the browser from downloading the hidden theme's image. */
+const Screenshot = ({ path, className }: { path: string; className: string }) => (
+  <img
+    src={resolveImagePath(path)}
+    alt=""
+    width={1120}
+    height={560}
+    loading="lazy"
+    className={cn("w-full aspect-[5/2] sm:aspect-[2/1] object-cover object-top rounded-md", className)}
+  />
+);
+
 export const ProjectCard = ({ project }: { project: Project }) => {
   const Icon = icons[project.id];
   return (
     <li id={`project-${project.id}`} className="rounded-xl bg-card p-3 flex flex-col">
       {project.image && (
-        <img
-          src={resolveImagePath(project.image)}
-          alt=""
-          width={1120}
-          height={560}
-          loading="lazy"
-          className="w-full aspect-[5/2] sm:aspect-[2/1] object-cover object-top rounded-md"
-        />
+        <>
+          <Screenshot path={project.image.dark} className="[.light_&]:hidden" />
+          <Screenshot path={project.image.light} className="hidden [.light_&]:block" />
+        </>
       )}
 
       <div className="flex-1 p-3 pt-5 flex flex-col gap-4">

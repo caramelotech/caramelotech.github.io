@@ -9,7 +9,7 @@
     "category": "project",
     "contributors": ["Daniele Araújo"],
     "demo": "https://caramelotech.com.br/flaguinho/",
-    "image": "/projects/flaguinho.webp"
+    "image": { "dark": "/projects/flaguinho.webp", "light": "/projects/flaguinho-light.webp" }
   },
   {
     "id": "bitlang",
@@ -21,7 +21,7 @@
     "status": "active",
     "category": "project",
     "contributors": ["Daniele Araújo"],
-    "image": "/projects/bitlang.webp"
+    "image": { "dark": "/projects/bitlang.webp", "light": "/projects/bitlang-light.webp" }
   },
   {
     "id": "snake-battle",
@@ -33,7 +33,7 @@
     "status": "wip",
     "category": "project",
     "contributors": ["Daniele Araújo", "Natanael Ferreira"],
-    "image": "/projects/snake-battle.webp"
+    "image": { "dark": "/projects/snake-battle.webp", "light": "/projects/snake-battle-light.webp" }
   },
   {
     "id": "migles",
@@ -45,7 +45,7 @@
     "category": "project",
     "contributors": ["Daniele Araújo", "Joice Nunes"],
     "demo": "https://migles.vercel.app/",
-    "image": "/projects/migles.webp"
+    "image": { "dark": "/projects/migles.webp", "light": "/projects/migles-light.webp" }
   },
   {
     "id": "chapadinhos",
@@ -57,7 +57,7 @@
     "status": "wip",
     "category": "project",
     "contributors": ["Joice Nunes", "Daniele Araújo", "Matheus Alves"],
-    "image": "/projects/chapadinhos.webp"
+    "image": { "dark": "/projects/chapadinhos.webp", "light": "/projects/chapadinhos-light.webp" }
   },
   {
     "id": "caramelotech-site",
@@ -68,7 +68,7 @@
     "status": "active",
     "category": "project",
     "contributors": ["Daniele Araújo", "Izabelle Derrihú", "Yuri Mota"],
-    "image": "/projects/caramelotech-site.webp"
+    "image": { "dark": "/projects/caramelotech-site.webp", "light": "/projects/caramelotech-site-light.webp" }
   },
   {
     "id": "web-dev-labs",
